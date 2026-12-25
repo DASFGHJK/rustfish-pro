@@ -1,0 +1,24 @@
+[package]
+name = "rustfish_pro"
+version = "1.0.0"
+edition = "2021"
+description = "纯 Rust 原生窗口多闲鱼号集中管理与 AI 自动客服系统"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.7", features = ["ws"] }
+tower-http = { version = "0.5", features = ["fs", "cors"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+regex = "1"
+futures-util = "0.3"
+tokio-tungstenite = "0.24"
+tao = "0.30"
+wry = "0.47"
+
+[dev-dependencies]
+tempfile = "3"

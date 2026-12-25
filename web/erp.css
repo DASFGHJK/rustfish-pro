@@ -1,0 +1,953 @@
+/* ============================================================
+ * 闲管家 Rust 工作台 · ERP 5 大专业业务板块样式表
+ * 100% 复用主样式表语义 CSS 变量（浅色 + 暗黑双主题），零硬编码色值
+ * ============================================================ */
+
+.erp-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* 顶部标题区与快捷操作 */
+.erp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.erp-header-title h2 {
+  margin: 0 0 3px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.erp-header-title p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.erp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* 子模块导航 Tab 条（卡密仓库 6 子 Tab / 开放平台 5 子 Tab） */
+.erp-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.erp-subtab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.erp-subtab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.erp-subtab.active {
+  background: var(--xy-yellow);
+  color: var(--xy-yellow-text);
+  border-color: var(--xy-yellow-border);
+}
+
+.erp-subtab-count {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 0 6px;
+  min-width: 18px;
+  height: 17px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-subtab.active .erp-subtab-count {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* 工具筛选栏 */
+.erp-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.erp-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.erp-filter-bar .form-select,
+.erp-filter-bar .form-input {
+  width: auto;
+  min-width: 140px;
+}
+
+/* 核心 KPI 指标卡网格 */
+.erp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.erp-kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.erp-kpi-card.kpi-yellow {
+  border-top-color: var(--xy-yellow-border);
+  background: var(--xy-amber-bg);
+}
+
+.erp-kpi-card.kpi-green {
+  border-top-color: var(--green);
+}
+
+.erp-kpi-card.kpi-blue {
+  border-top-color: var(--blue);
+}
+
+.erp-kpi-card.kpi-red {
+  border-top-color: var(--red);
+}
+
+.erp-kpi-card.kpi-purple {
+  border-top-color: var(--purple);
+}
+
+.erp-kpi-card.kpi-amber {
+  border-top-color: var(--xy-amber);
+}
+
+.erp-kpi-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.erp-kpi-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-kpi-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* 通用分栏与卡片布局 */
+.erp-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.erp-split-equal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.erp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.erp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.erp-card-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.erp-card-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* 跨店商品搬家三步网格 */
+.erp-migrate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.erp-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--xy-yellow);
+  color: var(--xy-yellow-text);
+  font-size: 11px;
+  font-weight: 800;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.erp-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.erp-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+
+.erp-check-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.erp-check-item.selected {
+  background: var(--xy-amber-bg);
+  border-color: var(--xy-amber-border);
+}
+
+.erp-check-item input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--xy-amber);
+  cursor: pointer;
+}
+
+.erp-check-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.erp-check-item-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.erp-check-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 经营财务报表：纯 CSS/SVG 趋势柱状图 */
+.erp-chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.erp-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.erp-legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.erp-legend-dot.dot-gmv {
+  background: var(--blue);
+}
+
+.erp-legend-dot.dot-net {
+  background: var(--green);
+}
+
+.erp-legend-dot.dot-refund {
+  background: var(--red);
+}
+
+.erp-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 210px;
+  padding: 20px 10px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.erp-bar-col {
+  flex: 1 0 34px;
+  min-width: 34px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.erp-bar-val {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.erp-bar-pair {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-height: 0;
+}
+
+.erp-bar-stick {
+  width: 12px;
+  min-height: 3px;
+  border-radius: 4px 4px 1px 1px;
+  transition: height 0.25s ease, opacity 0.14s;
+}
+
+.erp-bar-stick:hover {
+  opacity: 0.85;
+}
+
+.erp-bar-stick.bar-gmv {
+  background: var(--blue);
+}
+
+.erp-bar-stick.bar-net {
+  background: var(--green);
+}
+
+.erp-bar-stick.bar-refund {
+  background: var(--red);
+}
+
+.erp-bar-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 卡密库存状态进度条 */
+.erp-stock-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 145px;
+}
+
+.erp-stock-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  overflow: hidden;
+  display: flex;
+}
+
+.erp-stock-avail {
+  background: var(--green);
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.erp-stock-used {
+  background: var(--blue);
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.erp-stock-trash {
+  background: var(--red);
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.erp-stock-nums {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-stock-nums strong {
+  color: var(--text-primary);
+}
+
+/* 发货模板变量芯片与实时预览 */
+.erp-chip-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.erp-var-chip {
+  border: 1px solid var(--xy-amber-border);
+  background: var(--xy-amber-bg);
+  color: var(--xy-amber-text);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+
+.erp-var-chip:hover {
+  background: var(--xy-yellow);
+  color: var(--xy-yellow-text);
+  border-color: var(--xy-yellow-border);
+}
+
+.erp-template-preview {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--delivery-bg);
+  border: 1px solid var(--xy-amber-border);
+  color: var(--delivery-text);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 闲鱼分销：精选货源网格卡片 */
+.erp-dist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.erp-dist-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.erp-dist-card:hover {
+  border-color: var(--xy-amber-border);
+  box-shadow: var(--shadow-md);
+}
+
+.erp-dist-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.erp-dist-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.erp-dist-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 32px;
+}
+
+.erp-dist-pricing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.erp-dist-price-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.erp-dist-price-cell span {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.erp-dist-price-cell strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-dist-price-cell strong.price-cost {
+  color: var(--xy-amber);
+}
+
+.erp-dist-price-cell strong.price-profit {
+  color: var(--green-dark);
+}
+
+.erp-dist-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* 开放平台：密钥展示、API 文档与权限标签 */
+.erp-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+.erp-code-pill {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  word-break: break-all;
+}
+
+.erp-secret-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--xy-amber-bg);
+  border: 1px solid var(--xy-amber-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.erp-secret-banner-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--xy-amber-text);
+}
+
+.erp-secret-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.erp-secret-row code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.erp-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.erp-doc-endpoint {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.erp-doc-endpoint-head {
+  padding: 9px 12px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.erp-doc-endpoint-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.erp-method-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-size: 10.5px;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid transparent;
+}
+
+.erp-method-badge.m-get {
+  background: var(--green-bg);
+  color: var(--green-dark);
+  border-color: var(--green-border);
+}
+
+.erp-method-badge.m-post {
+  background: var(--blue-bg);
+  color: var(--blue-text);
+  border-color: var(--blue-border);
+}
+
+.erp-method-badge.m-put,
+.erp-method-badge.m-patch {
+  background: var(--xy-amber-bg);
+  color: var(--xy-amber-text);
+  border-color: var(--xy-amber-border);
+}
+
+.erp-method-badge.m-delete {
+  background: var(--red-bg);
+  color: var(--red);
+  border-color: var(--red-border);
+}
+
+.erp-doc-endpoint-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.erp-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 7px;
+}
+
+.erp-checkbox-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.erp-checkbox-pill input {
+  accent-color: var(--xy-amber);
+}
+
+.erp-badge-list {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.erp-result-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.erp-result-box.is-success {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green-dark);
+}
+
+.erp-result-box.is-warning {
+  background: var(--xy-amber-bg);
+  border-color: var(--xy-amber-border);
+  color: var(--xy-amber-text);
+}
+
+.erp-loading {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.erp-empty {
+  padding: 34px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* ERP 独立自定义 Modal 弹窗（零原生弹窗） */
+.erp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 125;
+}
+
+.erp-modal-card {
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.erp-modal-card.erp-modal-lg {
+  max-width: 720px;
+}
+
+.erp-modal-card.erp-modal-sm {
+  max-width: 440px;
+}
+
+.erp-modal-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.erp-modal-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.erp-modal-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.erp-modal-foot {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.erp-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 12.5px;
+}
+
+.erp-kv-row:last-child {
+  border-bottom: none;
+}
+
+.erp-kv-row span {
+  color: var(--text-muted);
+}
+
+.erp-kv-row strong {
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.erp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.erp-text-danger {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.erp-text-success {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.erp-text-amber {
+  color: var(--xy-amber);
+  font-weight: 600;
+}
+
+.erp-pre-compact {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 响应式适配 */
+@media (max-width: 1180px) {
+  .erp-migrate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .erp-split-grid,
+  .erp-split-equal {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .erp-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .erp-dist-grid {
+    grid-template-columns: 1fr;
+  }
+}

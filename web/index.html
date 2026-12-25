@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>锈鱼引擎 · RustFish Pro · 多号聚合客服与运营工作台</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("xy_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/erp.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部紧凑 macOS 客户端标题工具栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-tool-btn mini-only" id="btn-mini-toggle-sidebar" type="button" title="展开 / 收起会话列表" aria-label="切换会话列表">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="topbar-brand" id="topbar-brand-home" title="锈鱼引擎 · RustFish Pro 原生桌面工作台">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>锈鱼引擎 · RustFish Pro</h1>
+            <span class="brand-sub">Rust 原生内置小窗 · 营销擦亮 · ERP 全量管理</span>
+          </div>
+        </div>
+
+        <div class="topbar-divider" aria-hidden="true"></div>
+
+        <!-- 紧凑实时状态条 -->
+        <div class="topbar-kpis" id="topbar-kpis">
+          <button type="button" class="kpi-pill kpi-unread-pill" id="topbar-unread-pill" title="点击跳转未读会话">
+            <span class="kpi-dot dot-red"></span>
+            <span class="kpi-label">未读</span>
+            <strong class="kpi-value" id="kpi-unread">0</strong>
+          </button>
+          <div class="kpi-pill" title="已启用 AI 托管 / 总店铺数">
+            <span class="kpi-dot dot-green"></span>
+            <span class="kpi-label">在线店铺</span>
+            <strong class="kpi-value" id="kpi-accounts">0 / 0</strong>
+          </div>
+          <div class="kpi-pill" title="已打开的应用内置原生 WKWebView 小窗">
+            <span class="kpi-label">内置小窗</span>
+            <strong class="kpi-value" id="kpi-browsers">0</strong>
+          </div>
+          <div class="kpi-pill" title="当前活跃买家会话">
+            <span class="kpi-label">会话</span>
+            <strong class="kpi-value" id="kpi-conversations">0</strong>
+          </div>
+          <div class="kpi-pill kpi-accent" title="累计自动回复次数">
+            <span class="kpi-label">AI 回复</span>
+            <strong class="kpi-value" id="kpi-ai-replies">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧客户端快捷工具 -->
+      <div class="topbar-actions">
+        <button class="btn btn-accent btn-xs topbar-hide-mini" id="btn-open-mini-chat" type="button" title="直接弹出应用内置的独立紧凑迷你聊单浮窗（支持置顶）">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="9" y1="4" x2="9" y2="20"></line>
+          </svg>
+          <span>迷你聊单小窗</span>
+        </button>
+
+        <button class="icon-tool-btn is-active" id="btn-toggle-sound" type="button" title="消息提示音：已开启（点击切换）" aria-label="消息提示音开关">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button class="icon-tool-btn" id="btn-toggle-pin-window" type="button" title="窗口置顶（原生 macOS Always-On-Top）" aria-label="切换窗口置顶">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"></path>
+          </svg>
+        </button>
+
+        <button class="btn btn-outline btn-xs topbar-hide-mini" id="btn-open-sandbox-top" type="button" title="打开沙箱演练抽屉，端到端模拟买家消息与下单">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>沙箱演练</span>
+        </button>
+
+        <button class="btn btn-ghost btn-xs topbar-hide-mini" id="btn-open-backup" type="button" title="数据备份与恢复">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>备份</span>
+        </button>
+
+        <button class="icon-tool-btn" id="btn-theme-toggle" type="button" title="切换暗黑 / 浅色主题" aria-label="切换主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-tool-btn" id="btn-global-refresh" type="button" title="刷新全部数据" aria-label="刷新全部数据">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+
+        <div class="ws-badge ws-connecting" id="ws-status" title="实时 WebSocket 推送连接状态">
+          <span class="status-dot"></span>
+          <span id="ws-status-text">连接中</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主体布局：可折叠专业分组侧栏 + 主工作区 -->
+    <div class="workspace">
+      <!-- 1:1 复现 goofish.pro 可折叠分组专业导航栏（深炭黑 + 闲鱼黄激活态） -->
+      <aside class="app-rail" id="app-rail" aria-label="主导航">
+        <div class="rail-header-bar">
+          <span class="rail-header-title">功能菜单</span>
+          <button type="button" class="rail-collapse-btn" id="btn-toggle-sidebar-rail" title="收起 / 展开侧栏" aria-label="收起或展开侧栏">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="rail-nav-scroll">
+          <!-- 分组 1：特色服务 -->
+          <div class="nav-group" data-nav-group="featured">
+            <button type="button" class="nav-group-toggle" data-toggle-group="featured" aria-expanded="true">
+              <span class="nav-group-title">特色服务</span>
+              <svg class="nav-group-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-group-items">
+              <button class="nav-item active" data-tab="chat" type="button" title="IM 聚聊工作台（多号实时接待）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </span>
+                <span class="nav-label">IM 聚聊工作台</span>
+                <span class="nav-badge hidden" id="nav-unread-badge">0</span>
+              </button>
+
+              <button class="nav-item nav-item-action" id="btn-rail-mini-chat" type="button" title="打开应用内置紧凑迷你聊单浮窗">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="9" y1="4" x2="9" y2="20"></line></svg>
+                </span>
+                <span class="nav-label">迷你聊单小窗</span>
+                <span class="nav-meta nav-meta-accent">浮窗</span>
+              </button>
+
+              <button class="nav-item" data-tab="ai" type="button" title="AI 大模型、客户端设置与后台 API Key">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </span>
+                <span class="nav-label">AI 大模型与 API</span>
+              </button>
+
+              <button class="nav-item" data-tab="rules" type="button" title="自动回复规则（欢迎语 / 关键词 / 夜间值守 / 超时）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </span>
+                <span class="nav-label">自动回复规则</span>
+                <span class="nav-meta" id="nav-rules-count">0</span>
+              </button>
+
+              <button class="nav-item" data-tab="quick-replies" type="button" title="快捷话术库（分组短语 / 快捷键 / 导入导出）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><line x1="8" y1="7" x2="16" y2="7"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                </span>
+                <span class="nav-label">快捷话术</span>
+                <span class="nav-meta" id="nav-qr-count">0</span>
+              </button>
+
+              <button class="nav-item" data-tab="compliance" type="button" title="防封合规中心（敏感词过滤与检测）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                </span>
+                <span class="nav-label">防封合规</span>
+                <span class="nav-meta nav-meta-ok" id="nav-compliance-state">开</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 分组 2：销售管理 -->
+          <div class="nav-group" data-nav-group="sales">
+            <button type="button" class="nav-group-toggle" data-toggle-group="sales" aria-expanded="true">
+              <span class="nav-group-title">销售管理</span>
+              <svg class="nav-group-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-group-items">
+              <button class="nav-item" data-tab="analytics" type="button" title="运营数据统计看板（GMV / 转化率 / AI 自动化率）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </span>
+                <span class="nav-label">统计</span>
+              </button>
+
+              <button class="nav-item" data-tab="accounts" type="button" title="店铺矩阵（全内置原生 WKWebView 独立小窗与登录态同步）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"></path><path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"></path><path d="M9 21V13h6v8"></path></svg>
+                </span>
+                <span class="nav-label">店铺</span>
+                <span class="nav-meta" id="nav-account-count">0</span>
+              </button>
+
+              <button class="nav-item" data-tab="products" type="button" title="商品管理、一键擦亮与自动发货">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </span>
+                <span class="nav-label">商品</span>
+                <span class="nav-meta" id="nav-product-count">0</span>
+              </button>
+
+              <button class="nav-item" data-tab="orders" type="button" title="订单管理中心（改价 / 发货 / 退款 / 评价）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="13" y2="16"></line></svg>
+                </span>
+                <span class="nav-label">订单</span>
+                <span class="nav-badge nav-badge-amber hidden" id="nav-order-pending-badge">0</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:refunds" type="button" title="售后中心（仅退款 / 退货退款 / 退货地址）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                </span>
+                <span class="nav-label">售后</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:migrate" type="button" title="跨店商品一键搬家复制">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg>
+                </span>
+                <span class="nav-label">搬家</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 分组 3：常用功能 -->
+          <div class="nav-group" data-nav-group="tools">
+            <button type="button" class="nav-group-toggle" data-toggle-group="tools" aria-expanded="true">
+              <span class="nav-group-title">常用功能</span>
+              <svg class="nav-group-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-group-items">
+              <button class="nav-item" data-tab="marketing" type="button" title="营销与擦亮中心（一键擦亮 / 定时自动擦亮 / 提醒收货 / 求小红花 / 批量调价）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path></svg>
+                </span>
+                <span class="nav-label">营销擦亮</span>
+                <span class="nav-meta" id="nav-polish-today-badge">0</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:purchase-limits" type="button" title="商品限购与防恶意下单规则">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+                </span>
+                <span class="nav-label">限购</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:reports" type="button" title="经营财务报表与 CSV 导出">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                </span>
+                <span class="nav-label">报表</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:blacklist" type="button" title="全店买家黑名单集中风控">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="23" y1="8" x2="18" y2="13"></line></svg>
+                </span>
+                <span class="nav-label">黑名单</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:worry-free" type="button" title="无忧卖（自动补货 / 低库存提醒 / 自动重上架）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </span>
+                <span class="nav-label">无忧卖</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:flash-sales" type="button" title="限时售（限时特惠价与定时上下架）">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </span>
+                <span class="nav-label">限时售</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 分组 4：卡密仓库 -->
+          <div class="nav-group" data-nav-group="cards">
+            <button type="button" class="nav-group-toggle" data-toggle-group="cards" aria-expanded="true">
+              <span class="nav-group-title">卡密仓库</span>
+              <svg class="nav-group-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-group-items">
+              <button class="nav-item" data-tab="erp:cards-types" type="button" title="卡密仓库 - 卡种管理">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                </span>
+                <span class="nav-label">卡种</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:cards-dispatch" type="button" title="卡密仓库 - 卡密池与原子发卡">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </span>
+                <span class="nav-label">发货</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:cards-bundles" type="button" title="卡密仓库 - 组合套餐">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                </span>
+                <span class="nav-label">组合</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:cards-templates" type="button" title="卡密仓库 - 发货模板">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                </span>
+                <span class="nav-label">模板</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:cards-logs" type="button" title="卡密仓库 - 发卡流水记录">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </span>
+                <span class="nav-label">记录</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:cards-recycle" type="button" title="卡密仓库 - 回收站">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </span>
+                <span class="nav-label">回收站</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 分组 5：闲鱼分销 -->
+          <div class="nav-group" data-nav-group="distribution">
+            <button type="button" class="nav-group-toggle" data-toggle-group="distribution" aria-expanded="true">
+              <span class="nav-group-title">闲鱼分销</span>
+              <svg class="nav-group-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-group-items">
+              <button class="nav-item" data-tab="erp:dist-sources" type="button" title="闲鱼分销 - 找货铺货">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+                <span class="nav-label">找货</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:dist-supplies" type="button" title="闲鱼分销 - 供货管理">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                </span>
+                <span class="nav-label">供货</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 分组 6：开放平台 -->
+          <div class="nav-group" data-nav-group="open">
+            <button type="button" class="nav-group-toggle" data-toggle-group="open" aria-expanded="true">
+              <span class="nav-group-title">开放平台</span>
+              <svg class="nav-group-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="nav-group-items">
+              <button class="nav-item" data-tab="erp:open-apps" type="button" title="开放平台 - 应用凭证管理">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </span>
+                <span class="nav-label">应用</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:open-docs" type="button" title="开放平台 - 交互式 API 文档">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </span>
+                <span class="nav-label">文档</span>
+              </button>
+
+              <button class="nav-item" data-tab="audit" type="button" title="运行审计与开放平台调用日志">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                </span>
+                <span class="nav-label">日志</span>
+                <span class="nav-meta" id="nav-audit-count">0</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:open-settings" type="button" title="开放平台 - Webhook 回调与签名设置">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line></svg>
+                </span>
+                <span class="nav-label">设置</span>
+              </button>
+
+              <button class="nav-item" data-tab="erp:open-whitelist" type="button" title="开放平台 - IP 白名单安全控制">
+                <span class="nav-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </span>
+                <span class="nav-label">白名单</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="rail-nav-bottom">
+          <div class="rail-mini-status" title="实时运行状态概览">
+            <span class="rail-status-dot dot-green" id="rail-status-dot"></span>
+            <span class="rail-status-text">监听</span>
+            <span class="rail-status-val" id="side-listeners">0</span>
+            <span class="hidden" id="side-unread">0</span>
+            <span class="hidden" id="side-messages">0</span>
+            <span class="hidden" id="side-ai-model">未配置</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 主内容区 -->
+      <main class="main-content chat-mode" id="main-content">
+
+        <!-- ============================================================ -->
+        <!-- 主战区 Tab 1: 1:1 闲管家三栏聚合客服工作台（默认激活） -->
+        <!-- ============================================================ -->
+        <section class="tab-panel active" id="tab-chat">
+          <div class="chat-layout" id="chat-layout">
+            <!-- 左栏：店铺快捷切换条 + 搜索与多维筛选 + 高密度会话列表 -->
+            <div class="chat-sidebar">
+              <!-- 顶部店铺快捷切换条（全部店铺 + 各在线闲鱼号独立未读角标 + 一键开内置小窗） -->
+              <div class="chat-shop-strip-wrap">
+                <div class="chat-shop-strip-row">
+                  <div class="chat-shop-strip" id="chat-shop-strip" role="tablist" aria-label="按店铺快速切换">
+                    <button type="button" class="shop-pill active" id="shop-chip-all" data-shop-id="">
+                      <span class="shop-pill-dot"></span>
+                      <span class="shop-pill-name">全部店铺</span>
+                      <span class="shop-pill-badge hidden" id="shop-badge-all">0</span>
+                    </button>
+                  </div>
+                  <button type="button" class="icon-mini-btn chat-shop-native-btn" id="btn-shop-open-native-window" title="打开当前选中店铺的内置闲鱼小窗" aria-label="打开店铺内置闲鱼小窗">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <line x1="3" y1="9" x2="21" y2="9"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="chat-sync-bar">
+                  <button type="button" class="btn btn-success btn-xs chat-sync-btn" id="btn-sync-real-chats" title="从已打开并登录的内置闲鱼小窗拉取真实买家聊天记录">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="23 4 23 10 17 10"></polyline>
+                      <polyline points="1 20 1 14 7 14"></polyline>
+                      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    <span>同步真实聊天</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-xs chat-clear-demo-btn" id="btn-clear-demo-chats" title="一键清空系统预置的假演示商品与假演示会话（不删真实同步数据）">
+                    清空演示
+                  </button>
+                </div>
+              </div>
+
+              <!-- 搜索栏 + 清理未读 + 隐藏兼容筛选下拉 -->
+              <div class="chat-sidebar-header">
+                <div class="chat-search-row">
+                  <div class="search-input-wrap flex-1">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input id="chat-search-input" class="form-input form-input-xs search-input" type="search" placeholder="搜索买家 / 消息 / 备注..." />
+                  </div>
+                  <select class="form-select form-select-xs chat-account-select-compact" id="chat-account-filter" aria-label="按店铺下拉筛选" title="按店铺下拉筛选">
+                    <option value="">全部</option>
+                  </select>
+                  <button type="button" class="icon-mini-btn" id="btn-clear-all-unread" title="一键清除所有未读红点" aria-label="清理未读">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- 多维筛选标签：全部 / 未读 / 待回复 / 置顶 / 标星 / 需人工 / AI托管 -->
+                <div class="filter-chips" id="chat-status-filters" role="group" aria-label="会话多维筛选">
+                  <button type="button" class="filter-chip active" data-chat-status="all">全部</button>
+                  <button type="button" class="filter-chip" data-chat-status="unread">未读</button>
+                  <button type="button" class="filter-chip" data-chat-status="needs_reply">待回复</button>
+                  <button type="button" class="filter-chip" data-chat-status="pinned">置顶</button>
+                  <button type="button" class="filter-chip" data-chat-status="starred">标星</button>
+                  <button type="button" class="filter-chip" data-chat-status="handoff">需人工</button>
+                  <button type="button" class="filter-chip" data-chat-status="ai">AI</button>
+                  <button type="button" class="filter-chip" data-chat-status="resolved">已处理</button>
+                </div>
+              </div>
+
+              <!-- 紧凑高密度会话列表 -->
+              <div class="conversation-list" id="conversation-list">
+                <div class="empty-state compact">正在加载买家会话列表...</div>
+              </div>
+            </div>
+
+            <!-- 中栏：高密度专业聊天窗口 -->
+            <div class="chat-main">
+              <!-- 会话顶栏 -->
+              <div class="chat-main-header" id="chat-main-header">
+                <div class="chat-peer-wrap">
+                  <div class="chat-peer-avatar" id="chat-active-avatar" aria-hidden="true">买</div>
+                  <div class="chat-peer-info">
+                    <div class="chat-peer-title-row">
+                      <h3 id="chat-active-buyer">请选择左侧会话</h3>
+                      <span class="badge badge-green hidden" id="chat-active-source-badge">实盘</span>
+                      <span class="badge badge-amber hidden" id="chat-active-shop-badge">店铺</span>
+                      <span class="badge badge-blue hidden" id="chat-active-agent-badge">坐席</span>
+                      <div class="chat-peer-tags" id="chat-active-tags"></div>
+                    </div>
+                    <div class="chat-peer-meta" id="chat-active-meta">实时汇聚多店铺买家咨询、AI 智能议价、订单改价发货卡片与防封合规过滤</div>
+                  </div>
+                </div>
+
+                <div class="chat-main-controls-wrap">
+                  <div class="chat-main-controls hidden" id="chat-main-controls">
+                    <button class="icon-action-btn" id="btn-conv-pin" type="button" title="置顶 / 取消置顶会话" aria-label="置顶会话">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="17" x2="12" y2="22"></line>
+                        <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"></path>
+                      </svg>
+                    </button>
+                    <button class="icon-action-btn" id="btn-conv-star" type="button" title="标星 / 取消标星" aria-label="标星会话">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                    </button>
+                    <button class="icon-action-btn" id="btn-conv-transfer" type="button" title="转接客服 / 分配坐席" aria-label="转接客服">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="8.5" cy="7" r="4"></circle>
+                        <polyline points="17 11 19 13 23 9"></polyline>
+                      </svg>
+                    </button>
+                    <button class="icon-action-btn icon-action-danger" id="btn-conv-blacklist" type="button" title="拉黑 / 解除拉黑该买家" aria-label="拉黑买家">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                      </svg>
+                    </button>
+                    <button class="icon-action-btn" id="btn-conv-mark-read" type="button" title="标记已读 / 标为待回复" aria-label="标记已读">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </button>
+                    <button class="icon-action-btn" id="btn-conv-export" type="button" title="导出当前会话记录为 JSON" aria-label="导出会话">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                      </svg>
+                    </button>
+
+                    <span class="header-sep" aria-hidden="true"></span>
+
+                    <label class="toggle-inline toggle-compact" title="开启后本会话由 AI 自动接待">
+                      <input type="checkbox" id="toggle-conv-ai" />
+                      <span class="toggle-track"></span>
+                      <span class="toggle-label">AI接管</span>
+                    </label>
+
+                    <button class="btn btn-outline btn-xs" id="btn-conv-open-native-window" type="button" title="打开该会话所属店铺的应用内置原生闲鱼小窗">内置闲鱼小窗</button>
+                    <button class="btn btn-outline btn-xs" id="btn-conv-redeliver" type="button" title="手动补发当前关联商品的自动发货内容">补发</button>
+                    <button class="btn btn-ghost btn-xs" id="btn-conv-resolve" type="button" title="将本会话标记为已处理">已处理</button>
+                  </div>
+
+                  <button class="icon-action-btn" id="btn-toggle-inspector" type="button" title="展开 / 折叠右侧业务助手侧栏（订单/话术/买家）" aria-label="切换右侧助手">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <line x1="15" y1="3" x2="15" y2="21"></line>
+                    </svg>
+                  </button>
+                  <button class="btn btn-accent btn-xs hidden" id="btn-open-sandbox-chat" type="button">演练</button>
+                </div>
+              </div>
+
+              <!-- 聊天顶栏关联商品横幅（复刻闲管家咨询商品条） -->
+              <div class="chat-context-bar hidden" id="chat-context-product-bar">
+                <div class="context-prod-info">
+                  <span class="context-prod-badge">咨询商品</span>
+                  <strong class="context-prod-title" id="ctx-prod-title">-</strong>
+                  <span class="context-prod-price" id="ctx-prod-price">¥0.00</span>
+                  <span class="context-prod-floor" id="ctx-prod-floor">底价 ¥0.00</span>
+                </div>
+                <div class="context-prod-actions">
+                  <button type="button" class="btn btn-ghost btn-xs" id="btn-ctx-send-card">发商品卡</button>
+                  <button type="button" class="btn btn-outline btn-xs" id="btn-ctx-create-order">建单/改价</button>
+                </div>
+              </div>
+
+              <!-- 买家已拉黑警告横幅 -->
+              <div class="chat-blacklist-banner hidden" id="chat-blacklist-banner">
+                <span>该买家已加入黑名单，自动接待已拦截，人工消息发送受限。</span>
+                <button type="button" class="btn btn-outline-danger btn-xs" id="btn-banner-unblacklist">解除拉黑</button>
+              </div>
+
+              <!-- 实时消息流 -->
+              <div class="message-stream-wrap">
+                <div class="message-stream" id="message-list">
+                  <div class="empty-state">
+                    <p>尚未选中会话</p>
+                    <span class="muted small">点击左侧买家会话查看实时消息流；或点击顶部「沙箱演练」快速模拟买家砍价、规则回复与下单全流程。</span>
+                  </div>
+                </div>
+                <button type="button" class="btn-scroll-bottom hidden" id="btn-scroll-bottom">
+                  有新消息 · 回到底部
+                </button>
+              </div>
+
+              <!-- 聊天输入区（复刻闲管家 ChatToolbar + 表情/发图/商品卡/斜杠联想/一键催付改价） -->
+              <form class="chat-composer" id="human-reply-form">
+                <!-- 表情选择浮层（零依赖内置） -->
+                <div class="composer-popover emoji-popover hidden" id="emoji-picker-popover" role="dialog" aria-label="常用表情">
+                  <div class="popover-head">
+                    <strong>常用客服表情</strong>
+                    <button type="button" class="popover-close" id="btn-close-emoji" aria-label="关闭">&times;</button>
+                  </div>
+                  <div class="emoji-grid" id="emoji-picker-grid"></div>
+                </div>
+
+                <!-- 输入 / 触发的快捷短语联想浮层（复刻闲管家 MatchShortcutStatement） -->
+                <div class="composer-popover slash-popover hidden" id="slash-suggest-popover" role="listbox" aria-label="快捷短语匹配">
+                  <div class="popover-head">
+                    <strong>快捷话术匹配（↑↓选择 · Enter 插入 · Esc 关闭）</strong>
+                  </div>
+                  <div class="slash-list" id="slash-suggest-list"></div>
+                </div>
+
+                <!-- 富媒体工具栏 -->
+                <div class="composer-rich-toolbar">
+                  <div class="composer-tools-left">
+                    <button type="button" class="composer-tool-btn" id="btn-tool-emoji" title="常用表情" aria-label="插入表情" disabled>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                      </svg>
+                    </button>
+                    <button type="button" class="composer-tool-btn" id="btn-tool-image" title="发送图片消息" aria-label="发送图片" disabled>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                      </svg>
+                    </button>
+                    <button type="button" class="composer-tool-btn" id="btn-tool-product" title="发送商品推荐卡片" aria-label="发送商品卡片" disabled>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="composer-tool-btn" id="btn-tool-quick-reply" title="快捷话术（也可在输入框键入 / 唤起）" aria-label="快捷话术" disabled>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                      </svg>
+                    </button>
+
+                    <span class="composer-tool-sep" aria-hidden="true"></span>
+
+                    <button type="button" class="composer-tool-chip" id="btn-tool-change-price" title="为当前买家待付款订单一键改价" disabled>
+                      <span>一键改价</span>
+                    </button>
+                    <button type="button" class="composer-tool-chip" id="btn-tool-remind-pay" title="向当前买家待付款订单发送催付消息" disabled>
+                      <span>一键催付</span>
+                    </button>
+                  </div>
+
+                  <div class="composer-tools-right">
+                    <label class="checkbox-inline" title="人工发送消息后自动暂停该会话的 AI 自动回复">
+                      <input type="checkbox" id="chk-pause-ai-on-human" checked />
+                      <span>发送后暂停 AI</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- 文本输入区与发送区 -->
+                <div class="composer-input-row">
+                  <textarea id="human-reply-input" class="form-textarea composer-textarea" rows="3" placeholder="输入人工回复（输入 / 快捷匹配话术）..." disabled></textarea>
+                  <div class="composer-send-col">
+                    <span class="muted hint-text" id="composer-shortcut-hint">Enter 发送 · Shift+Enter 换行</span>
+                    <button class="btn btn-accent btn-send-main" id="btn-human-send" type="submit" disabled>发送</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- 右栏：闲管家 3 Tab 业务助手侧栏（订单 / 话术 / 买家与商品，可折叠） -->
+            <aside class="chat-inspector" id="chat-inspector">
+              <div class="inspector-mobile-head">
+                <strong>业务助手</strong>
+                <button type="button" class="modal-close" id="btn-close-inspector" aria-label="收起侧栏">&times;</button>
+              </div>
+
+              <!-- 3 Tab 头部 -->
+              <div class="inspector-tabs" id="inspector-tabs" role="tablist" aria-label="业务助手标签">
+                <button type="button" class="inspector-tab active" role="tab" aria-selected="true" data-inspector-tab="orders">
+                  <span>订单</span>
+                  <span class="inspector-tab-count" id="inspector-orders-count">0</span>
+                </button>
+                <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-inspector-tab="quick-replies">
+                  <span>话术</span>
+                </button>
+                <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-inspector-tab="buyer-product">
+                  <span>买家/商品</span>
+                </button>
+              </div>
+
+              <!-- Pane 1: 订单 Tab -->
+              <div class="inspector-pane active" id="inspector-pane-orders" role="tabpanel">
+                <div class="inspector-pane-bar">
+                  <select class="form-select form-select-xs flex-1" id="inspector-order-filter" aria-label="筛选买家订单状态">
+                    <option value="">全部状态</option>
+                    <option value="pending_payment">待付款</option>
+                    <option value="pending_shipment">待发货</option>
+                    <option value="shipped">已发货</option>
+                    <option value="refunding">退款中</option>
+                    <option value="completed">已完成</option>
+                  </select>
+                  <button type="button" class="btn btn-outline btn-xs" id="btn-inspector-new-order" title="为当前买家创建订单">+ 建单</button>
+                  <button type="button" class="icon-mini-btn" id="btn-inspector-refresh-orders" title="刷新订单">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="23 4 23 10 17 10"></polyline>
+                      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="inspector-scroll" id="inspector-orders-list">
+                  <div class="empty-state compact">选中会话后展示该买家在本店的全部订单，支持一键改价、发货、催付、评价与处理退款。</div>
+                </div>
+              </div>
+
+              <!-- Pane 2: 话术 Tab -->
+              <div class="inspector-pane" id="inspector-pane-quick-replies" role="tabpanel">
+                <div class="inspector-pane-bar">
+                  <div class="search-input-wrap flex-1">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="inspector-qr-search" class="form-input form-input-xs search-input" placeholder="搜话术或 /快捷码..." />
+                  </div>
+                  <button type="button" class="btn btn-outline btn-xs" id="btn-inspector-add-qr" title="快速新增一条快捷话术">+ 新增</button>
+                </div>
+                <div class="inspector-pane-subbar">
+                  <select class="form-select form-select-xs full-w" id="inspector-qr-group" aria-label="按分组筛选话术">
+                    <option value="">全部分组话术</option>
+                  </select>
+                </div>
+                <div class="inspector-scroll">
+                  <div class="quick-reply-list" id="quick-reply-list">
+                    <div class="empty-state compact">正在加载快捷话术库...</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pane 3: 买家 / 商品 Tab -->
+              <div class="inspector-pane" id="inspector-pane-buyer-product" role="tabpanel">
+                <div class="inspector-scroll inspector-stack">
+                  <!-- 当前咨询商品卡 -->
+                  <div class="inspector-card">
+                    <div class="inspector-card-head">
+                      <strong>当前咨询商品</strong>
+                      <div class="inspector-card-btns">
+                        <button type="button" class="btn btn-ghost btn-xs" id="btn-inspector-send-product" disabled>发卡片</button>
+                        <button type="button" class="btn btn-outline btn-xs" id="btn-inspector-redeliver" disabled>补发</button>
+                      </div>
+                    </div>
+                    <div id="inspector-product-body" class="inspector-body">
+                      <div class="muted small">选中会话后展示关联商品标价、底价、库存与自动发货文案。</div>
+                    </div>
+                  </div>
+
+                  <!-- 买家画像与备注卡 -->
+                  <div class="inspector-card" id="inspector-buyer-card">
+                    <div class="inspector-card-head">
+                      <strong>买家画像与风控</strong>
+                      <label class="toggle-inline toggle-compact toggle-danger" title="开启后自动拦截该买家并提示拉黑状态">
+                        <input type="checkbox" id="toggle-buyer-blacklist" disabled />
+                        <span class="toggle-track"></span>
+                        <span class="toggle-label">拉黑</span>
+                      </label>
+                    </div>
+
+                    <div class="buyer-metrics-row">
+                      <div class="buyer-metric">
+                        <span class="buyer-metric-label">历史下单</span>
+                        <strong class="buyer-metric-val" id="buyer-stat-orders">0</strong>
+                      </div>
+                      <div class="buyer-metric">
+                        <span class="buyer-metric-label">累计消费</span>
+                        <strong class="buyer-metric-val" id="buyer-stat-spent">¥0.00</strong>
+                      </div>
+                      <div class="buyer-metric">
+                        <span class="buyer-metric-label">历史会话</span>
+                        <strong class="buyer-metric-val" id="buyer-stat-convs">0</strong>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label>买家标签</label>
+                      <div class="buyer-tags-cloud" id="buyer-tags-list">
+                        <span class="muted small">暂无标签</span>
+                      </div>
+                      <div class="input-with-btn">
+                        <input type="text" id="buyer-tag-input" class="form-input form-input-xs" placeholder="输入标签（如 老客 / 砍价党）..." disabled />
+                        <button type="button" class="btn btn-outline btn-xs" id="btn-add-buyer-tag" disabled>添加</button>
+                      </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 8px;">
+                      <label for="buyer-notes-input">客服专属备注</label>
+                      <textarea id="buyer-notes-input" class="form-textarea form-textarea-xs" rows="3" placeholder="记录买家偏好、承诺优惠或售后说明..." disabled></textarea>
+                    </div>
+
+                    <div class="form-actions" style="margin-top: 8px;">
+                      <button type="button" class="btn btn-primary btn-xs" id="btn-save-buyer-profile" disabled>保存买家画像</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+            <div class="inspector-backdrop hidden" id="inspector-backdrop"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 2: 订单管理中心 -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-orders">
+          <div class="panel-header">
+            <div>
+              <h2>订单管理中心</h2>
+              <p class="panel-desc">统一管理全部闲鱼店铺订单，支持一键改价、快递/虚拟发货、催付、处理退款与自动评价并实时联动聊天卡片。</p>
+            </div>
+            <div class="panel-toolbar">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="order-search-input" class="form-input form-input-sm search-input" type="search" placeholder="搜索订单号 / 买家 / 商品 / 运单号..." />
+              </div>
+              <select class="form-select form-select-sm toolbar-select" id="order-account-filter" aria-label="按店铺筛选订单">
+                <option value="">全部店铺订单</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" id="btn-refresh-orders" type="button">刷新</button>
+              <button class="btn btn-primary btn-sm" id="btn-add-order" type="button">+ 新建订单</button>
+            </div>
+          </div>
+
+          <!-- 状态 Tab + 指标汇总 -->
+          <div class="status-tab-bar" id="order-status-tabs" role="tablist">
+            <button type="button" class="status-tab active" data-order-status="">全部 <span class="tab-num" id="ord-cnt-all">0</span></button>
+            <button type="button" class="status-tab" data-order-status="pending_payment">待付款 <span class="tab-num" id="ord-cnt-pending-payment">0</span></button>
+            <button type="button" class="status-tab" data-order-status="pending_shipment">待发货 <span class="tab-num" id="ord-cnt-pending-shipment">0</span></button>
+            <button type="button" class="status-tab" data-order-status="shipped">已发货 <span class="tab-num" id="ord-cnt-shipped">0</span></button>
+            <button type="button" class="status-tab" data-order-status="refunding">退款中 <span class="tab-num" id="ord-cnt-refunding">0</span></button>
+            <button type="button" class="status-tab" data-order-status="completed">已完成 <span class="tab-num" id="ord-cnt-completed">0</span></button>
+            <button type="button" class="status-tab" data-order-status="closed">已关闭 <span class="tab-num" id="ord-cnt-closed">0</span></button>
+          </div>
+
+          <div class="summary-strip">
+            <span class="chip">订单总数：<strong id="ord-sum-total">0</strong></span>
+            <span class="chip chip-amber">待付款：<strong id="ord-sum-pending-pay">0</strong></span>
+            <span class="chip chip-blue">待发货：<strong id="ord-sum-pending-ship">0</strong></span>
+            <span class="chip chip-red">退款中：<strong id="ord-sum-refunding">0</strong></span>
+            <span class="chip chip-green">有效成交额：<strong id="ord-sum-gmv">¥0.00</strong></span>
+          </div>
+
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>订单号 / 时间</th>
+                  <th>店铺 / 买家</th>
+                  <th>商品信息</th>
+                  <th>金额 / 改价</th>
+                  <th>物流 / 运单</th>
+                  <th>状态</th>
+                  <th class="col-actions-wide">业务操作</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <tr>
+                  <td colspan="7" class="empty-cell">正在加载订单数据...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 3: 店铺矩阵（应用内置原生独立小窗） -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-accounts">
+          <div class="panel-header">
+            <div>
+              <h2>店铺矩阵 (<span id="accounts-heading-count">0</span>)</h2>
+              <p class="panel-desc">应用内置独立小窗（每号独立持久化沙箱）、防关联独立代理与内置小窗登录态一键同步。</p>
+            </div>
+            <div class="panel-toolbar">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="account-search-input" class="form-input form-input-sm search-input" type="search" placeholder="搜索店铺名称 / 备注 / 代理..." />
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-add-account" type="button">+ 新增闲鱼号</button>
+              <button class="btn btn-accent btn-sm" id="btn-start-all-browsers" type="button">一键打开全部内置小窗</button>
+              <button class="btn btn-outline-danger btn-sm" id="btn-stop-all-browsers" type="button">一键关闭全部内置小窗</button>
+            </div>
+          </div>
+
+          <div class="native-window-banner">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <span>所有内置小窗均由本 Rust 应用原生 WKWebView 渲染，不启动外部 Chrome，每号独立持久化沙箱重启留存登录态、彻底防串号</span>
+          </div>
+
+          <div class="summary-strip" id="account-summary-strip">
+            <span class="chip">店铺总数：<strong id="sum-acc-total">0</strong></span>
+            <span class="chip chip-green">AI 托管中：<strong id="sum-acc-ai">0</strong></span>
+            <span class="chip chip-amber">运行内置小窗：<strong id="sum-acc-browser">0</strong></span>
+            <span class="chip chip-blue">监听在线：<strong id="sum-acc-listener">0</strong></span>
+          </div>
+
+          <div class="accounts-grid" id="accounts-grid">
+            <div class="empty-state">正在加载闲鱼店铺矩阵...</div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 4: 商品与自动发货管理 -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-products">
+          <div class="panel-header">
+            <div>
+              <h2>商品库与自动发货</h2>
+              <p class="panel-desc">配置各店铺在售商品标价、AI 议价底线、一键擦亮、闲鱼币抵扣与拍下自动发货内容，支持聊天内一键发送商品卡片。</p>
+            </div>
+            <div class="panel-toolbar">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="product-search-input" class="form-input form-input-sm search-input" type="search" placeholder="搜索商品标题 / 发货内容..." />
+              </div>
+              <select class="form-select form-select-sm toolbar-select" id="product-account-filter" aria-label="按店铺筛选商品">
+                <option value="">全部店铺商品</option>
+              </select>
+              <select class="form-select form-select-sm toolbar-select" id="product-status-filter" aria-label="按状态筛选商品">
+                <option value="">全部状态</option>
+                <option value="active">在售</option>
+                <option value="paused">下架</option>
+              </select>
+              <button class="btn btn-success btn-sm" id="btn-sync-real-products" type="button" title="从已打开并登录的内置闲鱼小窗拉取真实在售商品">同步真实商品</button>
+              <button class="btn btn-outline-danger btn-sm" id="btn-clear-demo-products" type="button" title="一键清理系统预置的假演示商品与假演示会话，保留真实同步与手动创建商品">清空演示数据</button>
+              <button class="btn btn-primary btn-sm" id="btn-add-product" type="button">+ 新增商品</button>
+            </div>
+          </div>
+
+          <div class="table-card" id="auto-publish-card" style="padding:14px 16px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <div>
+                <strong style="font-size:14px;">定时 / 随机间隔自动上架队列（内置小窗自动填图、填文案与发品）</strong>
+                <div id="pubq-summary" class="text-muted" style="font-size:12px;margin-top:2px;">未启动队列 · 支持自定义防风控最小/最大间隔秒数</div>
+              </div>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+                <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;">最小间隔(秒)
+                  <input id="pubq-min-sec" class="form-input form-input-sm" type="number" min="5" max="86400" value="180" style="width:74px;" />
+                </label>
+                <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;">最大间隔(秒)
+                  <input id="pubq-max-sec" class="form-input form-input-sm" type="number" min="5" max="86400" value="360" style="width:74px;" />
+                </label>
+                <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                  <input id="pubq-auto-submit" type="checkbox" checked /> 自动点击发布
+                </label>
+                <button class="btn btn-primary btn-sm" id="btn-pubq-start" type="button">启动间隔上架</button>
+                <button class="btn btn-secondary btn-sm" id="btn-pubq-pause" type="button">暂停</button>
+                <button class="btn btn-success btn-sm" id="btn-pubq-trigger" type="button">立即发下一条</button>
+                <button class="btn btn-outline-danger btn-sm" id="btn-pubq-cancel" type="button">停止清空</button>
+              </div>
+            </div>
+            <div id="pubq-items-list" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;"></div>
+          </div>
+
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>所属闲鱼号</th>
+                  <th>商品标题与说明</th>
+                  <th>售价 / 底线 / 闲鱼币</th>
+                  <th>库存 / 状态</th>
+                  <th>擦亮状态</th>
+                  <th>自动发货内容</th>
+                  <th class="col-actions-wide">操作</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body">
+                <tr>
+                  <td colspan="7" class="empty-cell">正在加载商品列表...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 4B: 营销与擦亮中心（1:1 复现闲管家营销中心） -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-marketing">
+          <div class="panel-header">
+            <div>
+              <h2>营销与擦亮中心</h2>
+              <p class="panel-desc">1:1 复现闲管家营销自动化：每日定时防风控擦亮、一键全店擦亮、订单提醒收货、求小红花好评与批量调价/闲鱼币抵扣。</p>
+            </div>
+            <div class="panel-toolbar">
+              <select class="form-select form-select-sm toolbar-select" id="mkt-account-filter" aria-label="按店铺筛选营销数据">
+                <option value="">全部闲鱼店铺</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" id="btn-refresh-marketing" type="button">刷新数据</button>
+            </div>
+          </div>
+
+          <!-- 顶部 5 张营销 KPI 卡片 -->
+          <div class="marketing-kpi-grid">
+            <div class="stat-card stat-card-accent">
+              <span class="stat-label">今日已擦亮</span>
+              <strong class="stat-value" id="mkt-kpi-today">0</strong>
+              <span class="stat-sub">定时擦亮：<b id="mkt-kpi-auto-status">未开启</b></span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">累计擦亮总数</span>
+              <strong class="stat-value" id="mkt-kpi-total">0</strong>
+              <span class="stat-sub">历史成功擦亮总计</span>
+            </div>
+            <div class="stat-card stat-card-green">
+              <span class="stat-label">当前待擦亮在售商品</span>
+              <strong class="stat-value" id="mkt-kpi-eligible">0</strong>
+              <span class="stat-sub">满足间隔且开启自动擦亮</span>
+            </div>
+            <div class="stat-card stat-card-blue">
+              <span class="stat-label">待提醒收货订单</span>
+              <strong class="stat-value" id="mkt-kpi-receipt">0</strong>
+              <span class="stat-sub">已发货待买家确认收货</span>
+            </div>
+            <div class="stat-card stat-card-amber">
+              <span class="stat-label">待求小红花订单</span>
+              <strong class="stat-value" id="mkt-kpi-flower">0</strong>
+              <span class="stat-sub">已发货 / 已完成未评价</span>
+            </div>
+          </div>
+
+          <!-- 区域 A：一键擦亮 & 定时自动擦亮控制台 -->
+          <div class="marketing-section-block">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>区域 A · 一键擦亮 &amp; 定时自动擦亮控制台</h3>
+                  <span class="muted small">闲鱼每件商品每 24 小时限擦亮 1 次，开启防风控随机间隔与单店上限安全稳态曝光</span>
+                </div>
+                <div class="panel-toolbar">
+                  <button type="button" class="btn btn-accent btn-sm" id="btn-mkt-polish-batch">一键批量擦亮（遵守间隔）</button>
+                  <button type="button" class="btn btn-outline-danger btn-sm" id="btn-mkt-polish-force">强制立即全量擦亮</button>
+                </div>
+              </div>
+
+              <form id="mkt-config-form" class="marketing-config-grid">
+                <div class="cs-toggle-box">
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="mkt-auto-polish-enabled" />
+                    <span class="toggle-track"></span>
+                    <span class="toggle-label">开启每日定时自动擦亮</span>
+                  </label>
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="mkt-auto-free-shipping" />
+                    <span class="toggle-track"></span>
+                    <span class="toggle-label">自动包邮促销标识</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label for="mkt-polish-time">每日执行时间 (HH:MM)</label>
+                  <input type="time" id="mkt-polish-time" class="form-input form-input-sm" value="09:30" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="mkt-polish-interval">最小擦亮间隔（小时 · 1~168）</label>
+                  <input type="number" id="mkt-polish-interval" class="form-input form-input-sm" min="1" max="168" value="24" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="mkt-polish-random-delay">随机防合规校验延迟（秒）</label>
+                  <input type="number" id="mkt-polish-random-delay" class="form-input form-input-sm" min="0" max="60" value="3" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="mkt-polish-daily-limit">单店每日上限（1~500）</label>
+                  <input type="number" id="mkt-polish-daily-limit" class="form-input form-input-sm" min="1" max="500" value="50" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="mkt-default-coin-discount">默认闲鱼币抵扣（% · 0~30）</label>
+                  <input type="number" id="mkt-default-coin-discount" class="form-input form-input-sm" min="0" max="30" value="0" required />
+                </div>
+
+                <div class="form-group align-end marketing-config-actions">
+                  <span class="muted small" id="mkt-last-auto-polish">上次自动擦亮：暂无</span>
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-save-mkt-config">保存擦亮配置</button>
+                </div>
+              </form>
+
+              <div class="table-wrap-inner" style="margin-top: 12px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>商品标题</th>
+                      <th>所属店铺</th>
+                      <th>售价</th>
+                      <th>闲鱼币抵扣</th>
+                      <th>累计擦亮</th>
+                      <th>上次擦亮时间</th>
+                      <th>自动擦亮</th>
+                      <th class="col-actions">单品操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mkt-products-table-body">
+                    <tr>
+                      <td colspan="8" class="empty-cell">正在加载在售商品擦亮状态...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 区域 B：订单营销自动化（提醒收货 / 求小红花 / 批量调价与闲鱼币） -->
+          <div class="marketing-tools-grid">
+            <!-- B1: 提醒收货 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>一键批量提醒收货</h3>
+                  <span class="muted small">POST /api/marketing/remind-receipt</span>
+                </div>
+                <label class="toggle-inline toggle-compact" title="后台自动按发货天数提醒收货">
+                  <input type="checkbox" id="mkt-auto-remind-receipt" />
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">自动</span>
+                </label>
+              </div>
+              <form id="mkt-remind-receipt-form" class="form-stack">
+                <div class="form-group">
+                  <label for="mkt-remind-receipt-days">发货后提醒天数（天）</label>
+                  <input type="number" id="mkt-remind-receipt-days" class="form-input form-input-sm" min="1" max="30" value="3" />
+                </div>
+                <div class="form-group">
+                  <label for="mkt-remind-receipt-template">提醒收货话术模板</label>
+                  <textarea id="mkt-remind-receipt-template" class="form-textarea" rows="3" placeholder="亲，您拍下的宝贝已发货，如果已经收到且没问题麻烦点下确认收货哦~"></textarea>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-save-mkt-receipt-tpl">保存模板</button>
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-mkt-remind-receipt">立即批量提醒收货</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- B2: 求小红花 / 好评 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>一键批量求小红花 / 好评</h3>
+                  <span class="muted small">POST /api/marketing/request-flower</span>
+                </div>
+                <label class="toggle-inline toggle-compact" title="签收或完成后自动发送求好评话术">
+                  <input type="checkbox" id="mkt-auto-request-flower" />
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">自动</span>
+                </label>
+              </div>
+              <form id="mkt-request-flower-form" class="form-stack">
+                <div class="form-group">
+                  <label for="mkt-request-flower-template">求小红花 / 好评话术模板</label>
+                  <textarea id="mkt-request-flower-template" class="form-textarea" rows="5" placeholder="亲，感谢惠顾！如果宝贝满意麻烦给个好评小红花呀，您的认可对我非常重要~"></textarea>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-save-mkt-flower-tpl">保存模板</button>
+                  <button type="submit" class="btn btn-accent btn-sm" id="btn-mkt-request-flower">立即批量求小红花</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- B3: 批量改价与闲鱼币抵扣工具 -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>批量改价与闲鱼币抵扣</h3>
+                  <span class="muted small">POST /api/marketing/batch-price</span>
+                </div>
+              </div>
+              <form id="mkt-batch-price-form" class="form-stack">
+                <div class="form-group">
+                  <label for="mkt-bp-account">作用店铺范围</label>
+                  <select id="mkt-bp-account" class="form-select form-select-sm">
+                    <option value="">全部闲鱼店铺商品</option>
+                  </select>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="mkt-bp-mode">调整模式</label>
+                    <select id="mkt-bp-mode" class="form-select form-select-sm">
+                      <option value="percent">按百分比涨跌 (%)</option>
+                      <option value="fixed_delta">固定金额加减 (元)</option>
+                      <option value="set_coin_discount">批量设闲鱼币抵扣 (%)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="mkt-bp-value">调整数值</label>
+                    <input type="number" step="0.1" id="mkt-bp-value" class="form-input form-input-sm" value="-5" required />
+                  </div>
+                </div>
+                <div class="muted small" id="mkt-bp-hint">输入负数降价（如 -5 表示降价 5%），正数涨价；降价后自动保持砍价底线 ≤ 标价。</div>
+                <div class="sim-presets">
+                  <button type="button" class="preset-chip" data-bp-preset="percent:-5">降价 5%</button>
+                  <button type="button" class="preset-chip" data-bp-preset="percent:-10">降价 10%</button>
+                  <button type="button" class="preset-chip" data-bp-preset="fixed_delta:-5">直降 5 元</button>
+                  <button type="button" class="preset-chip" data-bp-preset="set_coin_discount:5">闲鱼币 5%</button>
+                  <button type="button" class="preset-chip" data-bp-preset="set_coin_discount:10">闲鱼币 10%</button>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-mkt-batch-price">执行批量调整</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- 区域 C：擦亮与营销执行记录表 -->
+          <div class="card" style="margin-top: 14px;">
+            <div class="card-header">
+              <div>
+                <h3>区域 C · 擦亮与营销执行记录</h3>
+                <span class="muted small">实时同步 WebSocket <code>marketing_updated</code> 事件（GET /api/marketing/polish-logs）</span>
+              </div>
+              <div class="panel-toolbar">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-mkt-refresh-logs">刷新记录</button>
+                <button type="button" class="btn btn-outline-danger btn-sm" id="btn-mkt-clear-logs">清空记录</button>
+              </div>
+            </div>
+            <div class="table-wrap-inner">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 145px;">执行时间</th>
+                    <th style="width: 96px;">触发方式</th>
+                    <th style="width: 130px;">所属店铺</th>
+                    <th>商品标题</th>
+                    <th style="width: 92px;">状态</th>
+                    <th>执行详情</th>
+                  </tr>
+                </thead>
+                <tbody id="mkt-polish-logs-body">
+                  <tr>
+                    <td colspan="6" class="empty-cell">暂无擦亮与营销执行记录</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 5: 自动接待与规则中心（1:1 复刻闲管家智能回复/欢迎语/夜间值守） -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-rules">
+          <div class="panel-header">
+            <div>
+              <h2>自动接待与规则中心</h2>
+              <p class="panel-desc">按闲管家真实流水线顺序执行：黑名单拦截 → 首次欢迎语 → 夜间值守 → 自定义关键词/正则 → AI 智能议价兜底 → 防封敏感词过滤。</p>
+            </div>
+            <div class="panel-toolbar">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="rule-search-input" class="form-input form-input-sm search-input" type="search" placeholder="搜索规则名称 / 关键词 / 回复语..." />
+              </div>
+              <select class="form-select form-select-sm toolbar-select" id="rule-account-filter" aria-label="按店铺筛选规则">
+                <option value="">全部店铺规则</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" id="btn-refresh-rules" type="button">刷新</button>
+              <button class="btn btn-primary btn-sm" id="btn-add-rule" type="button">+ 新增规则</button>
+            </div>
+          </div>
+
+          <!-- 流水线可视化提示条 -->
+          <div class="pipeline-strip">
+            <span class="pipeline-step"><strong>1</strong> 黑名单拦截</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step"><strong>2</strong> 首次欢迎语</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step"><strong>3</strong> 夜间值守</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step"><strong>4</strong> 关键词 / 正则</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step"><strong>5</strong> AI 大模型兜底</span>
+            <span class="pipeline-arrow">→</span>
+            <span class="pipeline-step"><strong>6</strong> 敏感词防封净化</span>
+          </div>
+
+          <div class="status-tab-bar" id="rules-type-tabs" role="tablist">
+            <button type="button" class="status-tab active" data-rule-type="">全部规则</button>
+            <button type="button" class="status-tab" data-rule-type="welcome">首次欢迎语</button>
+            <button type="button" class="status-tab" data-rule-type="keyword">关键词触发</button>
+            <button type="button" class="status-tab" data-rule-type="night_duty">夜间值守</button>
+            <button type="button" class="status-tab" data-rule-type="timeout">超时提醒</button>
+            <button type="button" class="status-tab" data-rule-type="post_order">拍下/订单通知</button>
+            <button type="button" class="status-tab" data-rule-type="after_sale">售后安抚</button>
+          </div>
+
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 68px;">优先级</th>
+                  <th style="width: 112px;">规则类型</th>
+                  <th>规则名称与触发条件</th>
+                  <th>自动回复内容</th>
+                  <th style="width: 120px;">适用店铺 / 时段</th>
+                  <th style="width: 78px;">状态</th>
+                  <th class="col-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="rules-table-body">
+                <tr>
+                  <td colspan="7" class="empty-cell">正在加载自动回复规则...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 6: 快捷话术管理中心（1:1 复刻闲管家 QuickReplySettings） -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-quick-replies">
+          <div class="panel-header">
+            <div>
+              <h2>快捷话术库</h2>
+              <p class="panel-desc">按分组维护高频客服话术，支持斜杠快捷码（如 <code>/1</code>、<code>/fh</code>）在聊天框内实时联想插入与一键导入导出。</p>
+            </div>
+            <div class="panel-toolbar">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="qr-search-input" class="form-input form-input-sm search-input" type="search" placeholder="搜索标题 / 快捷码 / 话术内容..." />
+              </div>
+              <input type="file" id="qr-import-file" accept=".json,application/json" class="hidden" />
+              <button class="btn btn-ghost btn-sm" id="btn-import-qr" type="button">导入 JSON</button>
+              <button class="btn btn-ghost btn-sm" id="btn-export-qr" type="button">导出 JSON</button>
+              <button class="btn btn-primary btn-sm" id="btn-add-qr" type="button">+ 新增话术</button>
+            </div>
+          </div>
+
+          <div class="qr-manager-layout">
+            <!-- 左侧分组栏 -->
+            <div class="card qr-group-sidebar">
+              <div class="card-header">
+                <h3>话术分组</h3>
+                <button type="button" class="btn btn-outline btn-xs" id="btn-add-qr-group">+ 分组</button>
+              </div>
+              <div class="qr-group-list" id="qr-groups-list">
+                <button type="button" class="qr-group-item active" data-qr-group="">
+                  <span>全部话术</span>
+                  <span class="nav-meta" id="qr-group-all-count">0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 右侧话术表 -->
+            <div class="table-card flex-1">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 90px;">快捷码</th>
+                    <th style="width: 116px;">所属分组</th>
+                    <th style="width: 150px;">短语标题</th>
+                    <th>话术内容</th>
+                    <th style="width: 78px;">使用次数</th>
+                    <th class="col-actions">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="qr-table-body">
+                  <tr>
+                    <td colspan="6" class="empty-cell">正在加载快捷话术...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 7: 防封合规中心 -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-compliance">
+          <div class="panel-header">
+            <div>
+              <h2>闲鱼防封合规中心</h2>
+              <p class="panel-desc">对全部 AI 回复与自动规则输出强制执行站外引流敏感词扫描，防止账号因导流违规受限或封禁。</p>
+            </div>
+            <div class="panel-toolbar">
+              <button class="btn btn-ghost btn-sm" id="btn-reload-compliance" type="button">重新加载规则</button>
+            </div>
+          </div>
+
+          <div class="two-col-layout">
+            <div class="card">
+              <div class="card-header">
+                <h3>合规过滤策略与词库</h3>
+                <span class="badge badge-green" id="compliance-status-badge">已启用</span>
+              </div>
+
+              <form id="compliance-form" class="form-stack">
+                <div class="form-group">
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="comp-enabled" checked />
+                    <span class="toggle-track"></span>
+                    <span class="toggle-label">全局启用回复敏感词防封过滤器</span>
+                  </label>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="comp-mode">命中处置策略</label>
+                    <select id="comp-mode" class="form-select">
+                      <option value="replace">替换脱敏（replace）</option>
+                      <option value="block">直接拦截并转人工（block）</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="comp-replacement">替换安全文案（replace 模式）</label>
+                    <input id="comp-replacement" class="form-input" type="text" placeholder="例如：[请通过闲鱼平台沟通]" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>内置闲鱼防封敏感词库（<span id="comp-builtin-count">0</span> 项 · 系统内置保护）</label>
+                  <div class="word-tag-cloud builtin-cloud" id="comp-builtin-list">
+                    <span class="muted small">加载中...</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="comp-custom-input">自定义敏感词库（<span id="comp-custom-count">0</span> 项）</label>
+                  <div class="input-with-btn">
+                    <input id="comp-custom-input" class="form-input" type="text" placeholder="输入敏感词，支持逗号或空格分隔批量添加..." />
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-add-custom-word">添加词条</button>
+                  </div>
+                  <div class="word-tag-cloud custom-cloud" id="comp-custom-list">
+                    <span class="muted small">暂无自定义敏感词</span>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn btn-outline-danger btn-sm" id="btn-clear-custom-words">清空自定义词</button>
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-save-compliance">保存合规规则</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>在线合规检测沙箱</h3>
+                <span class="muted small">POST /api/compliance/check</span>
+              </div>
+
+              <form id="compliance-check-form" class="form-stack">
+                <div class="form-group">
+                  <label for="comp-check-text">待检测回复文本</label>
+                  <textarea id="comp-check-text" class="form-textarea" rows="4" placeholder="输入任意客服话术，实时检测是否触发站外引流敏感词..." required>亲，加我微信 wx123456 支付宝转账更便宜哦</textarea>
+                </div>
+
+                <div class="sim-presets">
+                  <button type="button" class="preset-chip" data-comp-sample="亲，加我微信 wx123456 支付宝转账更便宜哦">微信/转账导流</button>
+                  <button type="button" class="preset-chip" data-comp-sample="扫描这个二维码加QQ群领取资料，或者私下交易">二维码/QQ导流</button>
+                  <button type="button" class="preset-chip" data-comp-sample="亲，在的呢！商品平台直接拍下后会自动发货，放心拍就行~">合规正常话术</button>
+                </div>
+
+                <button type="submit" class="btn btn-accent" id="btn-run-compliance-check">立即检测文本合规性</button>
+              </form>
+
+              <div class="compliance-result hidden" id="compliance-check-result">
+                <div class="test-result-meta">
+                  <span class="badge" id="comp-res-status">未检测</span>
+                  <span class="muted small" id="comp-res-hit-count"></span>
+                </div>
+                <div class="test-result-box hidden" id="comp-res-hits-wrap">
+                  <div class="test-result-label">命中的敏感词</div>
+                  <div class="word-tag-cloud" id="comp-res-hits"></div>
+                </div>
+                <div class="test-result-box">
+                  <div class="test-result-label">净化处理后输出</div>
+                  <div class="test-result-reply" id="comp-res-clean"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 8: 运行审计日志 -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-audit">
+          <div class="panel-header">
+            <div>
+              <h2>运行审计日志</h2>
+              <p class="panel-desc">实时记录 AI 推理耗时、Token 消耗、规则命中、订单改价/发货、营销擦亮、敏感词拦截与内置小窗同步事件。</p>
+            </div>
+            <div class="panel-toolbar">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="audit-search-input" class="form-input form-input-sm search-input" type="search" placeholder="过滤日志内容或详情..." />
+              </div>
+              <select class="form-select form-select-sm toolbar-select" id="audit-category-filter" aria-label="按分类筛选审计日志">
+                <option value="">全部分类</option>
+                <option value="ai">AI 推理 (ai)</option>
+                <option value="rule">自动规则 (rule)</option>
+                <option value="order">订单操作 (order)</option>
+                <option value="delivery">自动发货 (delivery)</option>
+                <option value="compliance">防封合规 (compliance)</option>
+                <option value="marketing">营销擦亮 (marketing)</option>
+                <option value="browser">内置小窗 (browser)</option>
+                <option value="listener">消息监听 (listener)</option>
+                <option value="external_api">开放平台 (external_api)</option>
+                <option value="auth">接口鉴权 (auth)</option>
+                <option value="backup">备份恢复 (backup)</option>
+                <option value="system">系统事件 (system)</option>
+              </select>
+              <select class="form-select form-select-sm toolbar-select" id="audit-level-filter" aria-label="按级别筛选审计日志">
+                <option value="">全部级别</option>
+                <option value="info">INFO</option>
+                <option value="warn">WARN</option>
+                <option value="error">ERROR</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" id="btn-refresh-audit" type="button">刷新</button>
+              <button class="btn btn-outline-danger btn-sm" id="btn-clear-audit" type="button">清空日志</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <table class="data-table audit-table">
+              <thead>
+                <tr>
+                  <th style="width: 145px;">时间</th>
+                  <th style="width: 78px;">级别</th>
+                  <th style="width: 112px;">分类</th>
+                  <th style="width: 130px;">关联店铺</th>
+                  <th>事件描述与指标</th>
+                  <th style="width: 76px;">详情</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body">
+                <tr>
+                  <td colspan="6" class="empty-cell">正在加载审计日志...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 9: 运营数据统计看板（1:1 复刻闲管家首页经营数据） -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-analytics">
+          <div class="panel-header">
+            <div>
+              <h2>运营数据统计看板</h2>
+              <p class="panel-desc">实时汇总多店铺客服接待量、待回复压力、GMV 成交转化、AI 自动化率与热门快捷话术排行。</p>
+            </div>
+            <div class="panel-toolbar">
+              <span class="muted small" id="analytics-updated-at">更新时间：--</span>
+              <select class="form-select form-select-sm toolbar-select" id="analytics-account-filter" aria-label="按店铺筛选统计">
+                <option value="">全部闲鱼店铺</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-refresh-analytics" type="button">刷新统计</button>
+            </div>
+          </div>
+
+          <!-- 6 张核心经营 KPI 卡 -->
+          <div class="analytics-kpi-grid">
+            <div class="stat-card">
+              <span class="stat-label">累计 / 今日接待会话</span>
+              <strong class="stat-value" id="an-total-convs">0</strong>
+              <span class="stat-sub">今日新增：<b id="an-today-convs">0</b></span>
+            </div>
+            <div class="stat-card stat-card-amber">
+              <span class="stat-label">当前待回复会话</span>
+              <strong class="stat-value" id="an-needs-reply">0</strong>
+              <span class="stat-sub">未读消息总数：<b id="an-unread-total">0</b></span>
+            </div>
+            <div class="stat-card stat-card-green">
+              <span class="stat-label">有效成交订单</span>
+              <strong class="stat-value" id="an-paid-orders">0</strong>
+              <span class="stat-sub">总订单数：<b id="an-total-orders">0</b></span>
+            </div>
+            <div class="stat-card stat-card-accent">
+              <span class="stat-label">累计成交金额 (GMV)</span>
+              <strong class="stat-value" id="an-total-gmv">¥0.00</strong>
+              <span class="stat-sub">客单价：<b id="an-avg-order">¥0.00</b></span>
+            </div>
+            <div class="stat-card stat-card-blue">
+              <span class="stat-label">询单转化率</span>
+              <strong class="stat-value" id="an-conversion-rate">0.0%</strong>
+              <span class="stat-sub">已付款订单 / 接待会话</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">AI / 规则自动化率</span>
+              <strong class="stat-value" id="an-ai-rate">0.0%</strong>
+              <span class="stat-sub">自动回复：<b id="an-ai-replies">0</b> 条</span>
+            </div>
+          </div>
+
+          <div class="two-col-layout" style="margin-top: 14px;">
+            <!-- 左：按店铺经营明细 -->
+            <div class="card">
+              <div class="card-header">
+                <h3>各店铺经营表现排行</h3>
+                <span class="muted small">GET /api/analytics</span>
+              </div>
+              <div class="table-wrap-inner">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>闲鱼店铺</th>
+                      <th>会话数</th>
+                      <th>待回复</th>
+                      <th>成交单</th>
+                      <th>成交额</th>
+                      <th>AI占比</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-shop-table-body">
+                    <tr>
+                      <td colspan="6" class="empty-cell">正在统计店铺数据...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 右：热门快捷话术 Top 排行 + 订单状态分布 -->
+            <div class="analytics-side-col">
+              <div class="card">
+                <div class="card-header">
+                  <h3>订单状态分布</h3>
+                </div>
+                <div class="order-dist-list" id="analytics-order-dist">
+                  <div class="muted small">暂无订单分布数据</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>热门快捷话术 Top 排行</h3>
+                </div>
+                <div class="top-qr-list" id="analytics-top-qr-list">
+                  <div class="muted small">暂无话术使用排行</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 10: 系统设置（客户端偏好 + AI 大模型 + 后台 API Key） -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-ai">
+          <div class="panel-header">
+            <div>
+              <h2>系统设置 · AI 引擎与后台 API</h2>
+              <p class="panel-desc">统一管理 macOS 原生客户端行为（提示音/通知/置顶/发送键位）、OpenAI 兼容大模型人设与外部后台 API Key。</p>
+            </div>
+          </div>
+
+          <!-- 客户端体验设置卡片 -->
+          <div class="card client-settings-card">
+            <div class="card-header">
+              <div>
+                <h3>客户端体验与自动化偏好</h3>
+                <span class="muted small">实时持久化至本地 SQLite 并联动原生 macOS 窗口控制</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-xs" id="btn-test-sound">试听提示音</button>
+            </div>
+
+            <form id="client-settings-form" class="client-settings-grid">
+              <div class="cs-toggle-box">
+                <label class="toggle-inline">
+                  <input type="checkbox" id="cs-sound-enabled" checked />
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">新消息“叮咚”提示音</span>
+                </label>
+                <div class="cs-volume-row">
+                  <span class="muted small">音量</span>
+                  <input type="range" id="cs-sound-volume" min="0" max="100" value="80" class="range-slider" />
+                  <span class="muted small" id="cs-sound-volume-val">80%</span>
+                </div>
+              </div>
+
+              <div class="cs-toggle-box">
+                <label class="toggle-inline">
+                  <input type="checkbox" id="cs-desktop-notify" checked />
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">允许桌面消息弹窗通知</span>
+                </label>
+                <label class="toggle-inline">
+                  <input type="checkbox" id="cs-always-on-top" />
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">macOS 原生窗口始终置顶</span>
+                </label>
+              </div>
+
+              <div class="cs-toggle-box">
+                <label class="toggle-inline">
+                  <input type="checkbox" id="cs-auto-mark-read" checked />
+                  <span class="toggle-track"></span>
+                  <span class="toggle-label">点击会话自动标记已读</span>
+                </label>
+                <div class="cs-inline-toggles">
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="cs-auto-remind-pay" />
+                    <span class="toggle-track"></span>
+                    <span class="toggle-label">自动催付</span>
+                  </label>
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="cs-auto-rate" checked />
+                    <span class="toggle-track"></span>
+                    <span class="toggle-label">自动好评</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="cs-send-shortcut">聊天发送快捷键</label>
+                <select id="cs-send-shortcut" class="form-select form-select-sm">
+                  <option value="enter">Enter 发送 / Shift+Enter 换行</option>
+                  <option value="ctrl_enter">Ctrl(Cmd)+Enter 发送 / Enter 换行</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>夜间值守时段（如 23:00 - 08:00）</label>
+                <div class="time-range-row">
+                  <input type="time" id="cs-night-start" class="form-input form-input-sm" value="23:00" />
+                  <span class="muted">至</span>
+                  <input type="time" id="cs-night-end" class="form-input form-input-sm" value="08:00" />
+                </div>
+              </div>
+
+              <div class="form-group align-end">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-save-client-settings">保存客户端设置</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="ai-layout" style="margin-top: 14px;">
+            <!-- 左：AI 大模型配置表单 -->
+            <div class="card">
+              <div class="card-header">
+                <h3>大模型接入与客服人设</h3>
+                <div class="card-header-badges">
+                  <span class="badge badge-gray" id="ai-key-status-badge">未配置 Key</span>
+                  <span class="badge badge-blue" id="ai-provider-badge">deepseek</span>
+                </div>
+              </div>
+
+              <div class="preset-bar">
+                <span class="preset-bar-label">厂商预设：</span>
+                <button type="button" class="btn btn-outline btn-xs" data-ai-preset="deepseek">DeepSeek</button>
+                <button type="button" class="btn btn-outline btn-xs" data-ai-preset="qwen">通义千问 Qwen</button>
+                <button type="button" class="btn btn-outline btn-xs" data-ai-preset="openai">OpenAI</button>
+                <button type="button" class="btn btn-outline btn-xs" data-ai-preset="ollama">本地 Ollama</button>
+              </div>
+
+              <form id="ai-config-form" class="form-grid">
+                <input type="hidden" id="ai-provider" value="deepseek" />
+
+                <div class="form-group">
+                  <label for="ai-base-url">API Base URL</label>
+                  <input id="ai-base-url" class="form-input" type="url" placeholder="https://api.deepseek.com/v1" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="ai-model">模型名称 (Model)</label>
+                  <input id="ai-model" class="form-input" type="text" placeholder="deepseek-chat" required />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="ai-api-key">API Key <span class="muted small" id="ai-key-hint">（留空则保持原有密钥不变）</span></label>
+                  <div class="input-with-btn">
+                    <input id="ai-api-key" class="form-input" type="password" placeholder="输入新 API Key（留空保留原 Key）" autocomplete="off" />
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-key">显示</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="ai-min-delay">拟人最小延迟（秒）</label>
+                  <input id="ai-min-delay" class="form-input" type="number" step="0.1" min="0" max="60" value="0.8" />
+                </div>
+
+                <div class="form-group">
+                  <label for="ai-max-delay">拟人最大延迟（秒）</label>
+                  <input id="ai-max-delay" class="form-input" type="number" step="0.1" min="0" max="60" value="2.2" />
+                </div>
+
+                <div class="form-group">
+                  <label for="ai-timeout-secs">请求超时时间（秒 · 3~120）</label>
+                  <input id="ai-timeout-secs" class="form-input" type="number" step="1" min="3" max="120" value="25" />
+                </div>
+
+                <div class="form-group align-end">
+                  <label class="toggle-inline" style="padding-bottom: 8px;">
+                    <input type="checkbox" id="ai-auto-deliver" checked />
+                    <span class="toggle-track"></span>
+                    <span class="toggle-label">全局启用拍下自动发货</span>
+                  </label>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="ai-system-prompt">客服人设系统提示词 (System Prompt)</label>
+                  <textarea id="ai-system-prompt" class="form-textarea" rows="5" placeholder="定义闲鱼客服语气、砍价原则、防封红线与转人工边界..."></textarea>
+                </div>
+
+                <div class="form-error-inline full-width hidden" id="ai-form-error"></div>
+
+                <div class="form-actions full-width">
+                  <button class="btn btn-primary btn-sm" type="submit" id="btn-save-ai">保存 AI 配置</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- 右：AI 话术即时测试区 -->
+            <div class="card">
+              <div class="card-header">
+                <h3>AI 话术即时测试区</h3>
+                <span class="muted small">POST /api/ai/test</span>
+              </div>
+
+              <form id="ai-test-form" class="form-stack">
+                <div class="form-group">
+                  <label for="ai-test-product">关联测试商品（可选）</label>
+                  <select id="ai-test-product" class="form-select">
+                    <option value="">不关联商品</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="ai-test-message">测试买家问题</label>
+                  <textarea id="ai-test-message" class="form-textarea" rows="3" placeholder="输入买家消息测试 AI 意图识别、防封合规与回复效果..." required>老板你好，这个最低能便宜多少钱？</textarea>
+                </div>
+
+                <div class="sim-presets">
+                  <button type="button" class="preset-chip" data-ai-test-text="老板你好，这个最低能便宜多少钱？">测试议价</button>
+                  <button type="button" class="preset-chip" data-ai-test-text="已经拍下付款了，请发货">测试已拍发货</button>
+                  <button type="button" class="preset-chip" data-ai-test-text="请问拍下怎么发货？是自动发货吗？">测试拍前问发货</button>
+                  <button type="button" class="preset-chip" data-ai-test-text="发的东西打不开，我要申请退款投诉！">测试转人工</button>
+                </div>
+
+                <button class="btn btn-accent" type="submit" id="btn-run-ai-test">立即测试 AI 回复</button>
+              </form>
+
+              <div class="ai-test-result hidden" id="ai-test-result">
+                <div class="test-result-meta">
+                  <span class="badge badge-blue" id="test-res-mode">rule_fallback</span>
+                  <span class="badge badge-amber" id="test-res-intent">意图</span>
+                  <span class="badge badge-gray hidden" id="test-res-latency">0ms</span>
+                  <span class="badge badge-gray hidden" id="test-res-tokens">0 tok</span>
+                  <span class="badge badge-green hidden" id="test-res-deliver">触发自动发货</span>
+                  <span class="badge badge-orange hidden" id="test-res-handoff">触发转人工</span>
+                  <span class="badge badge-red hidden" id="test-res-compliance">敏感词已过滤</span>
+                </div>
+                <div class="test-result-box">
+                  <div class="test-result-label">AI 客服回复：</div>
+                  <div class="test-result-reply" id="test-res-reply"></div>
+                </div>
+                <div class="test-result-box delivery-box hidden" id="test-res-delivery-wrap">
+                  <div class="test-result-label">自动发货附带文案：</div>
+                  <div class="test-result-reply" id="test-res-delivery"></div>
+                </div>
+                <div class="test-result-error hidden" id="test-res-error"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 后台 API + Key 远程调用区域 -->
+          <div class="card api-bridge-card">
+            <div class="card-header">
+              <div>
+                <h3>后台 API + Key 远程调用</h3>
+                <p class="panel-desc">供外部脚本、Webhook 或自建后端通过请求头 <code>X-API-Key</code> / <code>Authorization: Bearer</code> 远程调用 AI 客服操作、全店擦亮与热注入大模型凭证。</p>
+              </div>
+              <span class="badge badge-blue" id="service-key-source">来源：加载中</span>
+            </div>
+
+            <div class="service-key-bar">
+              <div class="service-key-field">
+                <label for="service-api-key-input">后台调用密钥 (Service API Key)</label>
+                <div class="input-with-btn">
+                  <input id="service-api-key-input" class="form-input code-input" type="password" readonly value="" placeholder="正在加载密钥..." />
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-service-key">显示</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-copy-service-key">一键复制</button>
+                  <button type="button" class="btn btn-outline-danger btn-sm" id="btn-rotate-service-key">轮换 Key</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="curl-examples-grid">
+              <div class="curl-card">
+                <div class="curl-card-head">
+                  <div>
+                    <strong>1. 远程触发 AI 客服回复并落库（支持当次动态嵌入模型 API+Key）</strong>
+                    <span class="muted small">POST /api/v1/ai/reply</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" data-copy-target="curl-reply-code">复制 curl</button>
+                </div>
+                <pre class="code-block" id="curl-reply-code"></pre>
+              </div>
+
+              <div class="curl-card">
+                <div class="curl-card-head">
+                  <div>
+                    <strong>2. 后台操作接口（热注入 API+Key / 开关 AI / 远程全店擦亮 polish_all）</strong>
+                    <span class="muted small">POST /api/v1/ai/action</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" data-copy-target="curl-action-code">复制 curl</button>
+                </div>
+                <pre class="code-block" id="curl-action-code"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- Tab 11: ERP 全量后台扩展挂载容器（由 erp.js 渲染） -->
+        <!-- ============================================================ -->
+        <section class="tab-panel" id="tab-erp-view">
+          <div id="erp-root"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 沙箱演练右侧滑出抽屉（Drawer） -->
+  <!-- ============================================================ -->
+  <div class="drawer-backdrop hidden" id="sandbox-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="drawer hidden" id="sandbox-drawer" role="dialog" aria-modal="true" aria-labelledby="sandbox-drawer-title">
+    <div class="drawer-header">
+      <div>
+        <span class="badge badge-amber">沙箱演练</span>
+        <h3 id="sandbox-drawer-title">全链路买家咨询与下单演练</h3>
+      </div>
+      <button type="button" class="modal-close" id="btn-close-sandbox" aria-label="关闭抽屉">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p class="panel-desc" style="margin-bottom: 12px;">模拟买家进线消息与拍下建单，端到端验证欢迎语、关键词规则、夜间值守、AI 议价底线、自动发货防重与防封敏感词过滤。</p>
+      <form id="sim-form" class="form-stack">
+        <div class="form-group">
+          <label for="sim-account">接待闲鱼店铺</label>
+          <select id="sim-account" class="form-select" required></select>
+        </div>
+        <div class="form-group">
+          <label for="sim-buyer">模拟买家昵称</label>
+          <input id="sim-buyer" class="form-input" type="text" value="买家_小陈" required />
+        </div>
+        <div class="form-group">
+          <label for="sim-product">关联咨询商品（议价底线与自动发货）</label>
+          <select id="sim-product" class="form-select">
+            <option value="">不指定具体商品</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>常用 1:1 场景快捷填充</label>
+          <div class="sim-presets" aria-label="快捷演练话术">
+            <button type="button" class="preset-chip" data-sim-text="你好，在吗？">首次进线欢迎语</button>
+            <button type="button" class="preset-chip" data-sim-text="请问包邮吗？什么时候发货？">关键词触发</button>
+            <button type="button" class="preset-chip" data-sim-text="老板，这个能便宜点吗？最低多少钱出？">砍价试探底线</button>
+            <button type="button" class="preset-chip" data-sim-text="请问拍下怎么发货？会自动发吗？">拍前咨询发货</button>
+            <button type="button" class="preset-chip" data-sim-text="我已拍下付款了，请发货">已拍触发发货</button>
+            <button type="button" class="preset-chip" data-sim-text="发货了吗谢谢">二次催发防重</button>
+            <button type="button" class="preset-chip" data-sim-text="东西用不了我要投诉退款，转人工！">投诉转人工</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="sim-content">买家消息内容</label>
+          <textarea id="sim-content" class="form-textarea" rows="3" placeholder="输入买家咨询消息，如：能便宜点吗" required></textarea>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-sim-create-order" title="为该买家与当前商品直接创建一笔待付款演示订单">模拟拍下建单</button>
+          <div class="flex-1"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-sandbox">关闭</button>
+          <button class="btn btn-accent btn-sm" id="btn-sim-send" type="submit">发送演练消息</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 1: 新增/编辑闲鱼账号 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="account-modal-title">新增闲鱼号</h3>
+        <button class="modal-close" type="button" data-close-modal="account-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="account-form" class="modal-body form-grid">
+        <input type="hidden" id="acc-id" />
+        <div class="form-group">
+          <label for="acc-name">店铺名称 *</label>
+          <input id="acc-name" class="form-input" type="text" maxlength="64" placeholder="例如：闲鱼6号-电子资料" required />
+        </div>
+        <div class="form-group">
+          <label for="acc-slot">窗口槽位号 (1~50)</label>
+          <input id="acc-slot" class="form-input" type="number" min="1" max="50" value="1" required />
+        </div>
+        <div class="form-group full-width">
+          <label for="acc-remark">店铺定位与备注</label>
+          <input id="acc-remark" class="form-input" type="text" maxlength="300" placeholder="主营类目、绑定手机尾号或用途说明（AI 会参考此备注）" />
+        </div>
+        <div class="form-group full-width">
+          <label for="acc-proxy">独立代理 IP <span class="muted small" id="acc-proxy-hint">（支持 http/https/socks5/socks5h，留空直连）</span></label>
+          <input id="acc-proxy" class="form-input" type="text" placeholder="http://127.0.0.1:7897 或 socks5://user:pass@ip:port" />
+        </div>
+        <div class="form-group full-width">
+          <label for="acc-cookie">goofish.com Cookie <span class="muted small" id="acc-cookie-hint">（可选，也可打开内置小窗扫码后一键同步内置窗登录态）</span></label>
+          <textarea id="acc-cookie" class="form-textarea" rows="3" placeholder="粘贴闲鱼 Cookie（编辑时留空则保持原有 Cookie 不变）"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="toggle-inline">
+            <input type="checkbox" id="acc-ai-enabled" checked />
+            <span class="toggle-track"></span>
+            <span class="toggle-label">开启 AI 自动客服</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="toggle-inline">
+            <input type="checkbox" id="acc-auto-deliver" checked />
+            <span class="toggle-track"></span>
+            <span class="toggle-label">开启自动发货</span>
+          </label>
+        </div>
+        <div class="modal-footer full-width">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="account-modal">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-account">保存店铺</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 2: 新增/编辑商品 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="product-modal-title">新增商品</h3>
+        <button class="modal-close" type="button" data-close-modal="product-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="product-form" class="modal-body form-grid">
+        <input type="hidden" id="prod-id" />
+        <div class="form-group full-width">
+          <label for="prod-account">绑定闲鱼店铺 *</label>
+          <select id="prod-account" class="form-select" required></select>
+        </div>
+        <div class="form-group full-width">
+          <label for="prod-title">商品标题 *</label>
+          <input id="prod-title" class="form-input" type="text" maxlength="120" placeholder="例如：2026 Python 自动化实战资料合集" required />
+        </div>
+        <div class="form-group">
+          <label for="prod-price">标价 (元) *</label>
+          <input id="prod-price" class="form-input" type="number" step="0.01" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="prod-min-price">砍价底线价 (元) *</label>
+          <input id="prod-min-price" class="form-input" type="number" step="0.01" min="0" required />
+        </div>
+        <div class="form-error-inline full-width hidden" id="prod-price-error"></div>
+        <div class="form-group">
+          <label for="prod-stock">库存数量</label>
+          <input id="prod-stock" class="form-input" type="number" min="0" value="99" required />
+        </div>
+        <div class="form-group">
+          <label for="prod-status">商品状态</label>
+          <select id="prod-status" class="form-select">
+            <option value="active">在售 (active)</option>
+            <option value="paused">下架 (paused)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="prod-coin-discount">闲鱼币抵扣 (% · 0~30)</label>
+          <input id="prod-coin-discount" class="form-input" type="number" min="0" max="30" step="1" value="0" />
+        </div>
+        <div class="form-group align-end">
+          <label class="toggle-inline" style="padding-bottom: 6px;">
+            <input type="checkbox" id="prod-auto-polish" checked />
+            <span class="toggle-track"></span>
+            <span class="toggle-label">参与定时自动擦亮</span>
+          </label>
+        </div>
+        <div class="form-group full-width">
+          <label for="prod-description">商品说明（供 AI 回答买家咨询）</label>
+          <textarea id="prod-description" class="form-textarea" rows="3" placeholder="填写商品亮点、适用人群、售后说明等，AI 会参考此内容回答买家"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label for="prod-delivery">自动发货文案（网盘链接 / 提取码 / 卡密）</label>
+          <textarea id="prod-delivery" class="form-textarea" rows="3" placeholder="感谢下单！资源链接：https://pan.baidu.com/s/xxxx 提取码：8888"></textarea>
+        </div>
+        <div class="modal-footer full-width">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="product-modal">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-product">保存商品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 3: 新建/编辑订单 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="order-modal-title">新建订单</h3>
+        <button class="modal-close" type="button" data-close-modal="order-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="order-form" class="modal-body form-grid">
+        <input type="hidden" id="ord-id" />
+        <input type="hidden" id="ord-conversation-id" />
+        <div class="form-group">
+          <label for="ord-account">所属店铺 *</label>
+          <select id="ord-account" class="form-select" required></select>
+        </div>
+        <div class="form-group">
+          <label for="ord-buyer">买家昵称 *</label>
+          <input id="ord-buyer" class="form-input" type="text" placeholder="输入买家昵称" required />
+        </div>
+        <div class="form-group full-width">
+          <label for="ord-product">关联商品（自动填充标题与价格）</label>
+          <select id="ord-product" class="form-select">
+            <option value="">自定义商品</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label for="ord-title">订单商品标题 *</label>
+          <input id="ord-title" class="form-input" type="text" placeholder="例如：iPhone 15 Pro 256G 国行无拆修" required />
+        </div>
+        <div class="form-group">
+          <label for="ord-orig-price">商品原价 (元) *</label>
+          <input id="ord-orig-price" class="form-input" type="number" step="0.01" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="ord-pay-price">实付/成交价 (元) *</label>
+          <input id="ord-pay-price" class="form-input" type="number" step="0.01" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="ord-status">订单状态</label>
+          <select id="ord-status" class="form-select">
+            <option value="pending_payment">待付款</option>
+            <option value="pending_shipment">待发货</option>
+            <option value="shipped">已发货</option>
+            <option value="refunding">退款中</option>
+            <option value="completed">已完成</option>
+            <option value="closed">已关闭</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ord-remark">订单备注</label>
+          <input id="ord-remark" class="form-input" type="text" placeholder="选填，例如：买家要求顺丰到付" />
+        </div>
+        <div class="modal-footer full-width">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="order-modal">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-order">保存订单</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 4: 订单一键改价 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="change-price-modal" role="dialog" aria-modal="true" aria-labelledby="change-price-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="change-price-modal-title">订单改价</h3>
+        <button class="modal-close" type="button" data-close-modal="change-price-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="change-price-form" class="modal-body form-stack">
+        <input type="hidden" id="cp-order-id" />
+        <div class="modal-info-strip">
+          <div><span class="muted small">订单号：</span><strong id="cp-order-no-display">-</strong></div>
+          <div><span class="muted small">当前金额：</span><strong id="cp-orig-price-display">¥0.00</strong></div>
+        </div>
+        <div class="form-group">
+          <label for="cp-new-price">修改后实付金额 (元) *</label>
+          <input id="cp-new-price" class="form-input" type="number" step="0.01" min="0.01" required placeholder="输入新价格" />
+        </div>
+        <div class="form-group">
+          <label for="cp-reason">改价说明（同步展示于聊天改价卡片）</label>
+          <input id="cp-reason" class="form-input" type="text" placeholder="例如：诚心老客优惠 / 包邮改价" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="change-price-modal">取消</button>
+          <button type="submit" class="btn btn-accent btn-sm" id="btn-submit-change-price">确认改价并推送通知</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 5: 订单一键发货（快递填单号 / 无需寄件虚拟发货） -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="ship-order-modal" role="dialog" aria-modal="true" aria-labelledby="ship-order-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="ship-order-modal-title">订单发货</h3>
+        <button class="modal-close" type="button" data-close-modal="ship-order-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="ship-order-form" class="modal-body form-stack">
+        <input type="hidden" id="ship-order-id" />
+        <div class="modal-info-strip">
+          <div><span class="muted small">订单号：</span><strong id="ship-order-no-display">-</strong></div>
+        </div>
+        <div class="form-group">
+          <label for="ship-mode">发货方式</label>
+          <select id="ship-mode" class="form-select">
+            <option value="express">物流快递发货</option>
+            <option value="virtual">无需寄件 / 虚拟卡密发货</option>
+          </select>
+        </div>
+        <div id="ship-express-fields" class="form-stack">
+          <div class="form-group">
+            <label for="ship-express-company">物流公司</label>
+            <select id="ship-express-company" class="form-select">
+              <option value="顺丰速运">顺丰速运</option>
+              <option value="中通快递">中通快递</option>
+              <option value="圆通速递">圆通速递</option>
+              <option value="申通快递">申通快递</option>
+              <option value="韵达快递">韵达快递</option>
+              <option value="京东物流">京东物流</option>
+              <option value="邮政EMS">邮政EMS</option>
+              <option value="极兔速递">极兔速递</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ship-tracking-no">快递单号</label>
+            <input id="ship-tracking-no" class="form-input" type="text" placeholder="请输入快递单号（虚拟发货可留空）" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ship-note">发货备注 / 卡密内容（可选）</label>
+          <textarea id="ship-note" class="form-textarea" rows="2" placeholder="可选填写卡密链接或给买家的发货提示"></textarea>
+        </div>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="ship-send-im" checked />
+          <span>发货后同步推送订单发货卡片至买家聊天窗口</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="ship-order-modal">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-ship">确认发货</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 6: 处理退款 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="refund-order-modal" role="dialog" aria-modal="true" aria-labelledby="refund-order-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="refund-order-modal-title">处理订单退款</h3>
+        <button class="modal-close" type="button" data-close-modal="refund-order-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="refund-order-form" class="modal-body form-stack">
+        <input type="hidden" id="refund-order-id" />
+        <div class="modal-info-strip">
+          <div><span class="muted small">订单号：</span><strong id="refund-order-no-display">-</strong></div>
+        </div>
+        <div class="form-group">
+          <label for="refund-action-type">处理决议</label>
+          <select id="refund-action-type" class="form-select">
+            <option value="agree">同意退款（关闭订单并退款）</option>
+            <option value="reject">拒绝退款（恢复原履约状态）</option>
+            <option value="request">标记为售后退款中</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="refund-note">处理原因 / 协商说明</label>
+          <textarea id="refund-note" class="form-textarea" rows="3" placeholder="填写给买家的退款处理说明..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="refund-order-modal">取消</button>
+          <button type="submit" class="btn btn-danger btn-sm" id="btn-submit-refund">提交退款处理</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 7: 订单评价 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="rate-order-modal" role="dialog" aria-modal="true" aria-labelledby="rate-order-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="rate-order-modal-title">订单一键评价</h3>
+        <button class="modal-close" type="button" data-close-modal="rate-order-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="rate-order-form" class="modal-body form-stack">
+        <input type="hidden" id="rate-order-id" />
+        <div class="modal-info-strip">
+          <div><span class="muted small">订单号：</span><strong id="rate-order-no-display">-</strong></div>
+        </div>
+        <div class="form-group">
+          <label for="rate-score">评价等级</label>
+          <select id="rate-score" class="form-select">
+            <option value="good">好评（推荐）</option>
+            <option value="neutral">中评</option>
+            <option value="bad">差评</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rate-comment">评价文案</label>
+          <textarea id="rate-comment" class="form-textarea" rows="3" required>非常爽快的神仙买家，沟通愉快确认收货迅速，欢迎下次再来！</textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="rate-order-modal">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-rate">提交评价</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 8: 新增/编辑自动回复规则 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="rule-modal" role="dialog" aria-modal="true" aria-labelledby="rule-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="rule-modal-title">新增自动回复规则</h3>
+        <button class="modal-close" type="button" data-close-modal="rule-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="rule-form" class="modal-body form-grid">
+        <input type="hidden" id="rule-id" />
+        <div class="form-group">
+          <label for="rule-name">规则名称 *</label>
+          <input id="rule-name" class="form-input" type="text" placeholder="例如：包邮咨询秒回 / 深夜自动值守" required />
+        </div>
+        <div class="form-group">
+          <label for="rule-type">规则类型 *</label>
+          <select id="rule-type" class="form-select">
+            <option value="keyword">关键词触发 (keyword)</option>
+            <option value="welcome">首次欢迎语 (welcome)</option>
+            <option value="night_duty">夜间值守 (night_duty)</option>
+            <option value="timeout">超时未回提醒 (timeout)</option>
+            <option value="post_order">拍下/订单通知 (post_order)</option>
+            <option value="after_sale">售后安抚 (after_sale)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rule-match-mode">匹配模式</label>
+          <select id="rule-match-mode" class="form-select">
+            <option value="contains">包含关键词 (contains)</option>
+            <option value="exact">完全相等 (exact)</option>
+            <option value="regex">正则表达式 (regex)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rule-priority">优先级（数字越小越优先）</label>
+          <input id="rule-priority" class="form-input" type="number" min="1" max="999" value="10" />
+        </div>
+        <div class="form-group full-width">
+          <label for="rule-keywords">触发关键词（多个用逗号分隔；欢迎语/夜间值守可留空）</label>
+          <input id="rule-keywords" class="form-input" type="text" placeholder="例如：包邮, 运费, 顺丰, 几天到" />
+        </div>
+        <div class="form-group">
+          <label for="rule-account-scope">适用店铺</label>
+          <select id="rule-account-scope" class="form-select">
+            <option value="">全部闲鱼店铺</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>生效时段（可选，留空全天生效）</label>
+          <div class="time-range-row">
+            <input type="time" id="rule-active-start" class="form-input form-input-sm" />
+            <span class="muted">-</span>
+            <input type="time" id="rule-active-end" class="form-input form-input-sm" />
+          </div>
+        </div>
+        <div class="form-group full-width">
+          <label for="rule-reply-content">自动回复内容 *</label>
+          <textarea id="rule-reply-content" class="form-textarea" rows="4" placeholder="输入触发后发送给买家的回复文案（支持防封敏感词自动审查）..." required></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label class="toggle-inline">
+            <input type="checkbox" id="rule-enabled" checked />
+            <span class="toggle-track"></span>
+            <span class="toggle-label">立即启用该规则</span>
+          </label>
+        </div>
+        <div class="modal-footer full-width">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="rule-modal">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-rule">保存规则</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 9: 新增/编辑快捷话术 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="qr-modal-title">新增快捷话术</h3>
+        <button class="modal-close" type="button" data-close-modal="qr-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="qr-form" class="modal-body form-grid">
+        <input type="hidden" id="qr-id" />
+        <div class="form-group">
+          <label for="qr-group-name">所属分组 *</label>
+          <input id="qr-group-name" class="form-input" type="text" list="qr-group-datalist" placeholder="例如：售前咨询 / 砍价议价 / 售后安抚" required />
+          <datalist id="qr-group-datalist"></datalist>
+        </div>
+        <div class="form-group">
+          <label for="qr-shortcut">快捷触发码（如 /1、/fh）</label>
+          <input id="qr-shortcut" class="form-input" type="text" placeholder="/1" />
+        </div>
+        <div class="form-group">
+          <label for="qr-title">话术标题 *</label>
+          <input id="qr-title" class="form-input" type="text" placeholder="例如：引导直接拍下" required />
+        </div>
+        <div class="form-group">
+          <label for="qr-sort-order">排序权重</label>
+          <input id="qr-sort-order" class="form-input" type="number" min="0" value="10" />
+        </div>
+        <div class="form-group full-width">
+          <label for="qr-content">话术正文内容 *</label>
+          <textarea id="qr-content" class="form-textarea" rows="4" placeholder="输入快捷回复正文..." required></textarea>
+        </div>
+        <div class="modal-footer full-width">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="qr-modal">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-qr">保存话术</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 10: 转接客服坐席 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="transfer-modal" role="dialog" aria-modal="true" aria-labelledby="transfer-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="transfer-modal-title">转接会话给指定客服</h3>
+        <button class="modal-close" type="button" data-close-modal="transfer-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="transfer-form" class="modal-body form-stack">
+        <input type="hidden" id="transfer-conv-id" />
+        <div class="form-group">
+          <label for="transfer-agent-select">选择接待客服 / 分组</label>
+          <select id="transfer-agent-select" class="form-select">
+            <option value="主客服（店长）">主客服（店长）</option>
+            <option value="售后专员组">售后专员组</option>
+            <option value="发货值班客服">发货值班客服</option>
+            <option value="夜班客服">夜班客服</option>
+            <option value="">自定义输入坐席名称...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="transfer-agent-custom">自定义坐席名称（选填，优先于下拉）</label>
+          <input id="transfer-agent-custom" class="form-input" type="text" placeholder="例如：客服小王" />
+        </div>
+        <div class="form-group">
+          <label for="transfer-note">交接备注</label>
+          <input id="transfer-note" class="form-input" type="text" placeholder="例如：买家咨询大额优惠，需主管确认" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="transfer-modal">取消</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-transfer">确认转接</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 11: 发送图片消息 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="send-image-modal" role="dialog" aria-modal="true" aria-labelledby="send-image-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="send-image-modal-title">发送图片消息</h3>
+        <button class="modal-close" type="button" data-close-modal="send-image-modal" aria-label="关闭">&times;</button>
+      </div>
+      <form id="send-image-form" class="modal-body form-stack">
+        <div class="form-group">
+          <label for="send-img-file">选择本地图片（自动转 DataURL 发送）</label>
+          <input id="send-img-file" class="form-input form-input-sm" type="file" accept="image/jpeg,image/png,image/gif,image/webp" />
+        </div>
+        <div class="form-group">
+          <label for="send-img-url">或填写图片 URL</label>
+          <input id="send-img-url" class="form-input" type="text" placeholder="https://... 或 data:image/..." />
+        </div>
+        <div class="img-preview-box hidden" id="send-img-preview-wrap">
+          <img id="send-img-preview" alt="图片预览" />
+        </div>
+        <div class="form-group">
+          <label for="send-img-caption">附带图片说明（可选）</label>
+          <input id="send-img-caption" class="form-input" type="text" placeholder="例如：实拍细节图，请查看" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="send-image-modal">取消</button>
+          <button type="submit" class="btn btn-accent btn-sm" id="btn-submit-send-image">立即发送图片</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 12: 发送商品推荐卡片 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="send-product-modal" role="dialog" aria-modal="true" aria-labelledby="send-product-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="send-product-modal-title">发送商品推荐卡片</h3>
+        <button class="modal-close" type="button" data-close-modal="send-product-modal" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <div class="search-input-wrap full-w">
+          <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="send-product-search" class="form-input form-input-sm search-input" placeholder="搜索本店商品标题..." />
+        </div>
+        <div class="send-product-list" id="send-product-list">
+          <div class="empty-state compact">正在加载商品列表...</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="send-product-modal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 13: 数据备份与恢复 -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop hidden" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="backup-modal-title">数据备份与恢复</h3>
+        <button class="modal-close" type="button" data-close-modal="backup-modal" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <div class="backup-section">
+          <div class="backup-section-head">
+            <div>
+              <strong>导出全量数据快照</strong>
+              <p class="panel-desc">导出全部店铺、商品、订单、快捷话术、自动规则、合规词库与 AI 配置（JSON 格式）。</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-backup-export">下载 JSON 备份</button>
+          </div>
+        </div>
+
+        <div class="backup-section">
+          <strong>从备份文件恢复</strong>
+          <p class="panel-desc" style="margin: 4px 0 10px;">选择此前导出的 JSON 快照文件进行恢复导入，操作将覆盖或合并当前工作台配置。</p>
+          <div class="file-drop-zone" id="backup-drop-zone">
+            <input type="file" id="backup-file-input" accept=".json,application/json" class="hidden" />
+            <div class="file-drop-content">
+              <strong id="backup-file-name">点击选择 JSON 备份文件，或拖拽至此处</strong>
+              <span class="muted small" id="backup-file-summary">支持由本工作台导出的标准 BackupPayload JSON</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-choose-backup-file">选择文件</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="backup-modal">关闭</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-backup-import" disabled>确认导入恢复</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 弹窗 14: 统一自定义二次确认弹窗（零原生 window.confirm） -->
+  <!-- ============================================================ -->
+  <div class="modal-backdrop modal-backdrop-top hidden" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-message">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div class="confirm-title-wrap">
+          <span class="confirm-icon" id="confirm-modal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </span>
+          <h3 id="confirm-modal-title">请确认操作</h3>
+        </div>
+        <button class="modal-close" type="button" id="btn-confirm-close" aria-label="取消">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="confirm-modal-message"></p>
+        <div class="confirm-detail hidden" id="confirm-modal-detail"></div>
+      </div>
+      <div class="modal-footer confirm-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-confirm-cancel">取消 (ESC)</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-confirm-ok">确认执行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知容器 -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+  <script src="/erp.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Rust build outputs
+/target/
+
+# Local runtime database, cookies, browser profiles (NEVER commit!)
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Environment secrets (keep config.example.env, NEVER commit .env)
+.env
+.env.local
+.env.*.local
+
+# Generated local publish kit binaries/images & personal paths
+/publish_kit/images/
+/publish_kit/post_*.txt
+/publish_kit/上架清单_直接复制.md
+/web/publish_images/
+
+# OS & editor junk
+.DS_Store
+*.log
+.vscode/
+.idea/
+__pycache__/
+*.pyc
