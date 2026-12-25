@@ -1,0 +1,78 @@
+name: Bug Report / 缺陷反馈
+description: 反馈 RustFish Pro 运行异常、崩溃或逻辑问题 / Report a bug or unexpected behavior
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈问题！请尽量提供完整的环境与复现信息，并在粘贴日志或截图前务必隐藏 **Cookie、API Key、买家隐私与本地敏感路径**。
+        Thanks for reporting! Please redact any **cookies, API keys, private account info, or local secrets** before submitting.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / Problem Description
+      description: 简明描述遇到了什么异常行为 / A clear and concise description of the bug.
+      placeholder: 例如：在多店切换窗口时，某个店铺未正确同步最新未读消息...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to Reproduce
+      description: 列出可以稳定复现问题的操作步骤 / Step-by-step instructions to reproduce the issue.
+      placeholder: |
+        1. 启动应用并进入「...」页面
+        2. 点击「...」按钮
+        3. 观察到报错或异常现象
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果 / Expected vs. Actual Behavior
+      description: 说明你期望发生什么，以及实际发生了什么 / What you expected to happen and what actually happened.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: run_mode
+    attributes:
+      label: 运行方式 / Run Mode
+      options:
+        - macOS 原生桌面窗口（Release 压缩包）
+        - macOS 原生桌面窗口（源码 cargo build --release / ./run.sh）
+        - Headless 无头模式（--headless）
+        - 其他 / Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 环境与版本信息 / Environment & Version
+      description: 请填写 macOS 版本、芯片架构及 RustFish Pro 版本号（或 git commit hash）
+      placeholder: 例如：macOS 15.2 / Apple Silicon M2 / RustFish Pro v1.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或报错输出 / Relevant Logs (Redacted)
+      description: 粘贴终端或浏览器控制台报错（会自动格式化为代码块）
+      render: shell
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前自查 / Pre-submission Checklist
+      options:
+        - label: 我已搜索现有 Issues，确认该问题尚未被重复反馈 / I have searched existing issues
+          required: true
+        - label: 我已确认日志与截图中不包含 Cookie、API Key 或其他敏感隐私 / I have redacted all sensitive data
+          required: true

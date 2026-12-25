@@ -1,0 +1,59 @@
+name: Feature Request / 功能建议
+description: 提出新功能构想、体验优化或集成建议 / Suggest a new feature or enhancement
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出任何能让 **RustFish Pro（锈鱼引擎）** 更高效、更好用的想法！
+        Feature ideas and workflow improvements for **RustFish Pro** are always welcome!
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: 相关功能模块 / Target Module
+      options:
+        - 多店矩阵与原生 WKWebView 沙箱
+        - 聚合客服工作台与消息桥接
+        - AI 自动客服与大模型接入
+        - 商品库与定时自动上架 / 擦亮
+        - ERP 订单、卡密仓库与财务报表
+        - Open API / Webhook 开放接口
+        - UI 界面与交互体验
+        - 构建、打包与工程基础设施
+        - 其他 / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与痛点 / Use Case & Motivation
+      description: 这个需求是为了解决什么业务或使用痛点？/ What problem or workflow bottleneck does this solve?
+      placeholder: 例如：当同时运营 10+ 店铺时，希望按标签批量暂停或开启夜间自动回复...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望的实现方式 / Proposed Solution
+      description: 描述你期望的交互方式、配置项或 API 行为 / Describe how you envision this feature working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案或参考资料 / Alternatives & References
+      description: 是否有其他可行思路、竞品参考或补充截图（可选）
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: 参与意向 / Willingness to Contribute
+      options:
+        - label: 我愿意尝试为此功能提交 Pull Request / I am willing to submit a PR for this feature
+          required: false
